@@ -33,11 +33,7 @@ class Article extends Model
         return $this->belongsTo(Rythme::class);
     }
 
-    public function show(Article $article)
-    {
-        $article->load(['rythme', 'accessibilite', 'conclusion', 'editeur']);
-        return view('articles.show', compact('article'));
-    }
+
 
 
 }

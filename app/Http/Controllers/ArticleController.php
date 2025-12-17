@@ -10,17 +10,11 @@ class ArticleController extends Controller
 {
     public function show(Article $article)
     {
-
         if (!$article->en_ligne && (!Auth::check() || Auth::id() !== $article->editeur->id)) {
             abort(403);
         }
-
         $article->increment('nb_vues');
-
-
         $article->load(['editeur', 'avis.user', 'likes', 'rythme', 'accessibilite', 'conclusion']);
-
-
         $articlesSimilaires = Article::where('id', '!=', $article->id)
             ->where('en_ligne', true)
             ->where('rythme_id', $article->rythme_id)
@@ -39,4 +33,54 @@ class ArticleController extends Controller
 
         return view('articles.index', compact('articles'));
     }
+    /**
+     * Formulaire de modification
+     */
+    public function edit(Article $article)
+    {
+        // Sécurité : seul le créateur peut modifier
+        if ($article->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        return view('articles.edit', compact('article'));
+    }
+
+    /**
+     * Mise à jour de l’article
+     */
+    public function update(Request $request, Article $article)
+    {
+        if ($article->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        $validated = $request->validate([
+            'titre' => 'required|string|max:255',
+            'resume' => 'required|string',
+            'texte' => 'required|string',
+
+            'photo' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'audio' => 'nullable|mimes:mp3,wav,ogg',
+
+            'rythme_id' => 'required|exists:rythmes,id',
+            'accessibilite_id' => 'required|exists:accessibilites,id',
+            'conclusion_id' => 'required|exists:conclusions,id',
+        ]);
+
+        if ($request->hasFile('photo')) {
+            $validated['photo'] = $request->file('photo')->store('photos', 'public');
+        }
+
+        if ($request->hasFile('audio')) {
+            $validated['audio'] = $request->file('audio')->store('audios', 'public');
+        }
+
+        $article->update($validated);
+
+        return redirect()
+            ->route('articles.show', $article)
+            ->with('success', 'Article modifié avec succès');
+    }
+
 }

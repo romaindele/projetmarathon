@@ -28,6 +28,13 @@ Route::get('/articles/{article}', [ArticleController::class, 'show'])
 
 Route::get('/articles', [ArticleController::class, 'index'])
     ->name('articles.index');
+Route::get('/articles/{article}/edit', [ArticleController::class, 'edit'])
+    ->name('articles.edit');
+
+Route::put('/articles/{article}', [ArticleController::class, 'update'])
+    ->name('articles.update');
+
+
 Route::post('/users/{user}/suivre', [SuiviController::class, 'store'])
     ->middleware('auth');
 
