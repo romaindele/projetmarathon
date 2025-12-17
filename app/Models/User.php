@@ -65,4 +65,25 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // Articles en brouillon
+    public function brouillons() {
+        return $this->mesArticles()->where('en_ligne', false);
+    }
+
+    // Articles publiés
+    public function publies() {
+        return $this->mesArticles()->where('en_ligne', true);
+    }
+
+    // Articles aimés (likes = true)
+    public function likedArticles() {
+        return $this->belongsToMany(Article::class, 'likes')->wherePivot('nature', true);
+    }
+
+    // Getter pour l'avatar (optionnel)
+    public function getAvatarUrlAttribute() {
+        return $this->avatar ?? asset('storage/images/no-profile-picture.png');
+    }
+
 }
