@@ -4,7 +4,7 @@
 
     <article class="container">
 
-        <img src="{{ asset('storage/' . $article->image) }}" alt="Image de l'article" style="max-width:100%; height:auto;">
+        <img src="{{ $article->image}}" alt="Image de l'article" style="max-width:100%; height:auto;">
         <audio controls style="width:100%">
             <source src="{{ $article->media }}" type="audio/mpeg">
             Votre navigateur ne supporte pas l’audio.
