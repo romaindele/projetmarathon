@@ -1,10 +1,12 @@
 <nav>
     <a href="{{ route('accueil') }}">Accueil</a>
+    <a href="{{ route('articles.index') }}">Articles</a>
     <a href="{{ route('test-vite') }}">Test Vite</a>
     <a href="{{ route('contact') }}">Contact</a>
 
     @auth
-        {{ Auth::user()->name }}
+
+        <a href="{{ route('profile') }}">{{ Auth::user()->name }}</a>
         <a href="{{ route('logout') }}"
            onclick="event.preventDefault(); document.getElementById('logout').submit();">
             Logout

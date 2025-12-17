@@ -1,6 +1,4 @@
-@extends('layout.app')
-
-@section('contenu')
+<x-layout.app>
     <h1>Modifier mon profil</h1>
 
     @if(session('success'))
@@ -49,4 +47,4 @@
 
         <button type="submit">Enregistrer les modifications</button>
     </form>
-@endsection
+</x-layout.app>

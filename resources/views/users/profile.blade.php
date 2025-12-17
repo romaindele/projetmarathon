@@ -1,6 +1,4 @@
-@extends('layout.app')
-
-@section('contenu')
+<x-layout.app>
     <img src="{{ $user->avatar ?: asset('storage/images/no-profile-picture.png') }}"
          alt="Avatar" style="width:100px; border-radius:50%;">
 
@@ -39,5 +37,5 @@
             <li>Vous n'avez pas d'abonnés.</li>
         @endforelse
     </ul>
-@endsection
+</x-layout.app>
 
