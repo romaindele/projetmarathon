@@ -95,11 +95,11 @@
             <p>Aucun avis pour le moment.</p>
         @endforelse
 
-        <a href="{{ route('articles.edit', $article->id) }}"
-           class="btn btn-primary"
-           style="display:inline-block; margin-bottom:1rem;">
-            Modifier l'article
-        </a>
+
+            <a href="{{ route('articles.edit', $article->id) }}"
+                Modifier l'article
+            </a>
+
         {{-- Articles similaires --}}
         <h3>📚 Articles similaires</h3>
         @forelse($articlesSimilaires as $similaire)
