@@ -2,17 +2,16 @@
     <article class="container">
 
         {{-- Image principale --}}
-        <img
-                src="{{ file_exists(public_path('storage/' . $article->image)) ? asset('storage/' . $article->image) : (file_exists(public_path($article->image)) ? asset($article->image) : asset('images/default.jpg')) }}"
-                alt="Image de l'article"
-                style="max-width:100%; height:auto;"
-        >
-
+        @if($article->image)
+            <img src="{{ asset('storage/' . $article->image) }}"
+                 alt="Image de l'article"
+                 style="max-width:100%; height:auto;">
+        @endif
 
         {{-- Audio --}}
         @if($article->media)
             <audio controls style="width:100%">
-                <source src="{{ file_exists(public_path('storage/' . $article->media)) ? asset('storage/' . $article->media) : asset($article->media) }}" type="audio/mpeg">
+                <source src="{{ asset('storage/' . $article->media) }}" type="audio/mpeg">
                 Votre navigateur ne supporte pas l’audio.
             </audio>
         @endif
@@ -23,8 +22,9 @@
             • {{ $article->created_at->format('d/m/Y') }}
         </p>
 
-        {{-- Texte --}}
-        <p>{!! nl2br(e($article->texte)) !!}</p>
+        <div>
+            {!! $article->texte !!}
+        </div>
 
         {{-- Résumé --}}
         <h3>Résumé</h3>
@@ -32,30 +32,46 @@
 
         {{-- Caractéristiques --}}
         <h3>Caractéristiques</h3>
-        <ul>
+        <div class="caracteristiques">
+            <ul>
             @if($article->rythme)
-                <li>
+                <p>
                     @if($article->rythme->image)
-                        <img src="{{ asset('storage/' . $article->rythme->image) }}" alt="Rythme" style="width:50px">
+                        <img src="{{ asset('storage/' . $article->rythme->image) }}"
+                             alt="Rythme"
+                             style="width:40px">
                     @endif
-                    <strong>Rythme :</strong> {{ $article->rythme->texte }}
-                </li>
+                    <strong>Rythme :</strong>
+                    <a href="{{ route('articles.byRythme', $article->rythme->id) }}">
+                        {{ $article->rythme->texte }} {{-- Changé de libelle à texte selon ton SQL --}}
+                    </a>
+                </p>
             @endif
             @if($article->accessibilite)
-                <li>
+                <p>
                     @if($article->accessibilite->image)
-                        <img src="{{ asset('storage/' . $article->accessibilite->image) }}" alt="Accessibilité" style="width:50px">
+                        <img src="{{ asset('storage/' . $article->accessibilite->image) }}"
+                             alt="Accessibilité"
+                             style="width:40px">
                     @endif
-                    <strong>Accessibilité :</strong> {{ $article->accessibilite->texte }}
-                </li>
+                    <strong>Accessibilité :</strong>
+                    <a href="{{ route('articles.byAccessibilite', $article->accessibilite->id) }}">
+                        {{ $article->accessibilite->libelle ?? $article->accessibilite->texte }} {{-- Teste libelle ou texte --}}
+                    </a>
+                </p>
             @endif
 
         </ul>
 
+        </div>
         {{-- Conclusion --}}
         @if($article->conclusion)
             <h3>Conclusion</h3>
-            <p>{{ $article->conclusion->texte }}</p>
+            <p>
+                <a href="{{ route('articles.byConclusion', $article->conclusion->id) }}">
+                    {{ $article->conclusion->texte }}
+                </a>
+            </p>
         @endif
 
         {{-- Vues --}}
@@ -114,13 +130,13 @@
             Supprimer l'article
         </button>
 
-        <a href="{{ route('articles.edit', $article->id) }}" Modifier l'article</a>
+        <a href="{{ route('articles.edit', $article->id) }}" Modifier l'article>
         <br>
 
         {{-- Articles similaires --}}
         <h3>📚 Articles similaires</h3>
         @forelse($articlesSimilaires as $similaire)
-            <x-article-card :article="$similaire" />
+            <x-article-card :article="$similaire"/>
         @empty
             <p>Aucun article similaire.</p>
         @endforelse
