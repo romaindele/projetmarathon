@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Accessibilite;
 use App\Models\Article;
+use App\Models\Conclusion;
+use App\Models\Rythme;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -10,9 +13,9 @@ class ArticleController extends Controller
 {
     public function show(Article $article)
     {
-        if (!$article->en_ligne && (!Auth::check() || Auth::id() !== $article->editeur->id)) {
-            abort(403);
-        }
+        //if (!$article->en_ligne && (!Auth::check() || Auth::id() !== $article->editeur->id)) {
+          //  abort(403);
+        //}
         $article->increment('nb_vues');
         $article->load(['editeur', 'avis.user', 'likes', 'rythme', 'accessibilite', 'conclusion']);
         $articlesSimilaires = Article::where('id', '!=', $article->id)
@@ -38,12 +41,14 @@ class ArticleController extends Controller
      */
     public function edit(Article $article)
     {
-        // Sécurité : seul le créateur peut modifier
-        if ($article->user_id !== Auth::id()) {
-            abort(403);
-        }
 
-        return view('articles.edit', compact('article'));
+
+        return view('articles.edit', [
+            'article' => $article,
+            'rythmes' => Rythme::all(),
+            'accessibilites' => Accessibilite::all(),
+            'conclusions' => Conclusion::all(),
+        ]);
     }
 
     /**
@@ -51,9 +56,9 @@ class ArticleController extends Controller
      */
     public function update(Request $request, Article $article)
     {
-        if ($article->user_id !== Auth::id()) {
-            abort(403);
-        }
+        //if ($article->user_id !== Auth::id()) {
+          //  abort(403);
+        //}
 
         $validated = $request->validate([
             'titre' => 'required|string|max:255',

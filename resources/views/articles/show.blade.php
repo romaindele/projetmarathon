@@ -47,11 +47,6 @@
                 </li>
             @endif
 
-            @if($article->media)
-                <li>
-                    <strong>Média :</strong> <a href="{{ $article->media }}" target="_blank">Voir le média</a>
-                </li>
-            @endif
         </ul>
 
 
@@ -100,6 +95,11 @@
             <p>Aucun avis pour le moment.</p>
         @endforelse
 
+        <a href="{{ route('articles.edit', $article->id) }}"
+           class="btn btn-primary"
+           style="display:inline-block; margin-bottom:1rem;">
+            Modifier l'article
+        </a>
         {{-- Articles similaires --}}
         <h3>📚 Articles similaires</h3>
         @forelse($articlesSimilaires as $similaire)
