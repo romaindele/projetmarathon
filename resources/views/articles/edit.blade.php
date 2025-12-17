@@ -34,7 +34,7 @@
             @foreach($rythmes as $rythme)
                 <option value="{{ $rythme->id }}"
                         @selected($article->rythme_id == $rythme->id)>
-                    {{ $rythme->nom }}
+                    {{ $rythme->texte }}
                 </option>
             @endforeach
         </select>
@@ -44,7 +44,7 @@
             @foreach($accessibilites as $accessibilite)
                 <option value="{{ $accessibilite->id }}"
                         @selected($article->accessibilite_id == $accessibilite->id)>
-                    {{ $accessibilite->nom }}
+                    {{ $accessibilite->texte }}
                 </option>
             @endforeach
         </select>
@@ -54,7 +54,7 @@
             @foreach($conclusions as $conclusion)
                 <option value="{{ $conclusion->id }}"
                         @selected($article->conclusion_id == $conclusion->id)>
-                    {{ $conclusion->nom }}
+                    {{ $conclusion->texte }}
                 </option>
             @endforeach
         </select>
