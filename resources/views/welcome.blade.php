@@ -6,7 +6,7 @@
     @if($articles->isEmpty())
         <p>Aucun article disponible</p>
     @else
-        <ul>
+        <ul class="article-list>">
             @foreach($articles as $article)
                 <x-article-card :article="$article" />
             @endforeach
