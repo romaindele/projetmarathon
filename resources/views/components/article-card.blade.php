@@ -2,7 +2,7 @@
 
     <div>
     {{-- Image --}}
-    <img src="{{  $article->image }}"
+    <img src="{{$article->image}}"
          alt="Image de l'article"
          style="width:200px; height:auto;">
 
