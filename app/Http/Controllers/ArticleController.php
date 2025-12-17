@@ -39,4 +39,22 @@ class ArticleController extends Controller
 
         return view('articles.index', compact('articles'));
     }
+    public function like(Request $request, Article $article)
+    {
+        $user = auth()->user();
+
+        if ($request->nature === 'remove') {
+            $user->likes()->detach($article->id);
+            return back();
+        }
+
+        $nature = $request->nature === 'like' ? 1 : 0;
+
+        $user->likes()->syncWithoutDetaching([
+            $article->id => ['nature' => $nature]
+        ]);
+
+        return back();
+    }
+
 }

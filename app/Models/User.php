@@ -48,21 +48,27 @@ class User extends Authenticatable
         return $this->hasMany(Avis::class, 'user_id');
     }
 
-    // Likes / Dislikes
-    // Articles aimés par l'utilisateur
     public function likes()
     {
-        return $this->belongsToMany(Article::class, 'likes')->withPivot('nature');
+        return $this->belongsToMany(Article::class, 'likes')
+            ->withPivot('nature');
+    }
+
+    public function likedArticles()
+    {
+        return $this->belongsToMany(Article::class, 'likes')
+            ->withPivot('nature')
+            ->wherePivot('nature', 1);
+    }
+
+    public function dislikedArticles()
+    {
+        return $this->belongsToMany(Article::class, 'likes')
+            ->withPivot('nature')
+            ->wherePivot('nature', 0);
     }
 
 
-    public function likedArticles() {
-        return $this->likes()->wherePivot('nature', 1); // 1 = like
-    }
-
-    public function dislikedArticles() {
-        return $this->likes()->wherePivot('nature', 0); // 0 = dislike
-    }
 
     // Suivis
     // Users que cet utilisateur suit
