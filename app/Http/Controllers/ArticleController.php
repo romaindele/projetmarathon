@@ -145,4 +145,26 @@ class ArticleController extends Controller
         return back();
     }
 
+    public function destroy(Article $article)
+    {
+        // Sécurité : seul le créateur peut supprimer
+        //if ($article->user_id !== auth()->id()) {
+            //abort(403);
+        //}
+
+        // Supprimer les fichiers associés si besoin
+        if ($article->photo) {
+            @unlink(storage_path('app/public/' . $article->photo));
+        }
+        if ($article->audio) {
+            @unlink(storage_path('app/public/' . $article->audio));
+        }
+
+        $article->delete();
+
+        return redirect()->route('articles.index')
+            ->with('success', 'Article supprimé avec succès.');
+    }
+
+
 }

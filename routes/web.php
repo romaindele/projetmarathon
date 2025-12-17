@@ -40,6 +40,9 @@ Route::get('/articles/{article}/edit', [ArticleController::class, 'edit'])
 
 Route::put('/articles/{article}', [ArticleController::class, 'update'])
     ->name('articles.update');
+Route::delete('/articles/{article}', [ArticleController::class, 'destroy'])
+    ->name('articles.destroy')
+    ->middleware('auth');
 
 
 Route::post('/users/{user}/suivre', [SuiviController::class, 'store'])
