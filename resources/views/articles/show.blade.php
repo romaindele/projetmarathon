@@ -3,9 +3,11 @@
 
         {{-- Image principale --}}
         @if($article->image)
-            <img src="{{ asset('storage/' . $article->image) }}"
-                 alt="Image de l'article"
-                 style="max-width:100%; height:auto;">
+            <img src="{{ file_exists(public_path('storage/' . $article->image))
+        ? asset('storage/' . $article->image)
+        : asset($article->image) }}"
+                    alt="Image de {{ $article->titre }}">
+
         @endif
 
         {{-- Audio --}}
@@ -130,8 +132,11 @@
             Supprimer l'article
         </button>
 
-        <a href="{{ route('articles.edit', $article->id) }}" Modifier l'article>
-        <br>
+        <form action="{{ route('articles.edit', $article->id) }}" method="GET" style="display:inline">
+            <button type="submit">
+                Modifier l'article
+            </button>
+        </form>
 
         {{-- Articles similaires --}}
         <h3>📚 Articles similaires</h3>
