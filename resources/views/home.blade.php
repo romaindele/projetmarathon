@@ -1,18 +1,8 @@
-@extends("layout.app")
+@php
+    use App\Models\Article;
+@endphp
 
-@section('contenu')
-
-    <h1>Profil de {{ $user->name }}</h1>
-
-    <p>Followers : {{ $suiveurs_count }}</p>
-    <p>Abonnements : {{ $suivis_count }}</p>
-
-    <h2>Articles aimés</h2>
-
-    <ul>
-        @foreach($articles_likes as $article)
-            <li>{{ $article->titre ?? $article->title }}</li>
-        @endforeach
-    </ul>
-
-@endsection
+<x-layout.app :title="'Page utilisateur'">
+    <h1>La page d'un utilisateur</h1>
+    <p>Voici le contenu lié à cet utilisateur.</p>
+</x-layout.app>

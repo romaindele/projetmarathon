@@ -1,7 +1,4 @@
-@extends("layout.app")
-
-@section('contenu')
-
+<x-layout.app :title="$article->titre">
     <article class="container">
 
         <img src="{{ $article->image}}" alt="Image de l'article" style="max-width:100%; height:auto;">
@@ -63,5 +60,4 @@
         @endforelse
 
     </article>
-
-@endsection
+</x-layout.app>

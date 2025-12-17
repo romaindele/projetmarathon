@@ -1,7 +1,18 @@
-@extends("layout.app")
+@php
+    use App\Models\Article;
+    $articles = Article::inRandomOrder()->limit(3)->get();
+@endphp
 
-@section('contenu')
-    C'est le point de départ.
+<x-layout.app :title="'Nos recommandations'">
+    <h1>Nos recommandations</h1>
 
-
-@endsection
+    @if($articles->isEmpty())
+        <p>Aucun article disponible</p>
+    @else
+        <ul>
+            @foreach($articles as $article)
+                <x-article-card :article="$article" />
+            @endforeach
+        </ul>
+    @endif
+</x-layout.app>
