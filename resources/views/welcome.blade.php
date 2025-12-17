@@ -12,7 +12,9 @@
             @endforeach
         </ul>
 
-        <a href="#" class="j">Voir plus d'articles</a>
+        <div class="plusarticle">
+        <a href="{{ route('articles.index') }}" class="j">Voir plus d'articles →</a>
+        </div>
     @endif
 </div>
 

@@ -17,7 +17,6 @@
         @endif
 
         <h1>{{ $article->titre }}</h1>
-
         <p>
             Écrit par <strong>{{ optional($article->editeur)->name ?? 'Auteur inconnu' }}</strong>
             • {{ $article->created_at->format('d/m/Y') }}
@@ -32,8 +31,7 @@
 
         <h3>Caractéristiques</h3>
         <div class="caracteristiques">
-
-            {{-- Rythme --}}
+            <ul>
             @if($article->rythme)
                 <p>
                     @if($article->rythme->image)
@@ -47,8 +45,6 @@
                     </a>
                 </p>
             @endif
-
-            {{-- Accessibilité --}}
             @if($article->accessibilite)
                 <p>
                     @if($article->accessibilite->image)
@@ -62,8 +58,15 @@
                     </a>
                 </p>
             @endif
-        </div>
 
+            @if($article->media)
+                <li>
+                    <strong>Média :</strong> <a href="{{ $article->media }}" target="_blank">Voir le média</a>
+                </li>
+            @endif
+        </ul>
+
+        </div>
         {{-- Conclusion --}}
         @if($article->conclusion)
             <h3>Conclusion</h3>
@@ -74,24 +77,60 @@
             </p>
         @endif
 
+        {{-- Vues --}}
         <p>👁 {{ $article->nb_vues }} vues</p>
 
+        {{-- Réactions --}}
         <h3>Réactions</h3>
-        <p>
-            👍 {{ $article->likes->where('pivot.nature', 'like')->count() }}
-            👎 {{ $article->likes->where('pivot.nature', 'dislike')->count() }}
-        </p>
+        <p>👍 {{ $article->likesCount() }} likes</p>
+        <p>👎 {{ $article->dislikesCount() }} dislikes</p>
 
-        <h3>Avis</h3>
-        @forelse($article->avis as $avis)
-            <div class="avis">
-                <strong>{{ $avis->user->name }}</strong>
-                <p>{{ $avis->contenu }}</p>
+        {{-- Like / Dislike utilisateur --}}
+        @auth
+            @php
+                $userVote = $article->likes->firstWhere('id', auth()->id());
+            @endphp
+
+            <form method="POST" action="{{ route('articles.like', $article->id) }}" style="display:inline">
+                @csrf
+                <button type="submit" name="nature" value="{{ optional($userVote)?->pivot?->nature === 1 ? 'remove' : 'like' }}">
+                    {{ optional($userVote)?->pivot?->nature === 1 ? 'Je n’aime plus' : 'J’aime' }}
+                </button>
+            </form>
+
+            <form method="POST" action="{{ route('articles.like', $article->id) }}" style="display:inline">
+                @csrf
+                <button type="submit" name="nature" value="{{ optional($userVote)?->pivot?->nature === 0 ? 'remove' : 'dislike' }}">
+                    {{ optional($userVote)?->pivot?->nature === 0 ? 'Je retire mon dislike' : 'Je n’aime pas' }}
+                </button>
+            </form>
+        @endauth
+
+        {{-- Formulaire de commentaire --}}
+        <h3>Ajouter un commentaire</h3>
+        @auth
+            <form method="POST" action="{{ route('articles.comment', $article->id) }}">
+                @csrf
+                <textarea name="contenu" rows="4" placeholder="Écrire un commentaire..." required></textarea>
+                <button type="submit">Commenter</button>
+            </form>
+        @else
+            <p>Vous devez être connecté pour commenter.</p>
+        @endauth
+
+        <h3>Avis :</h3>
+        @forelse($avis as $commentaire)
+            <div class="avis" style="margin-bottom:1rem; padding:0.5rem; border-bottom:1px solid #ccc;">
+                <strong>{{ $commentaire->user->name }}</strong>
+                <span style="color:gray; font-size:0.9rem;">• {{ $commentaire->created_at->format('d/m/Y H:i') }}</span>
+                <p>{{ $commentaire->contenu }}</p>
             </div>
         @empty
             <p>Aucun avis pour le moment.</p>
         @endforelse
 
+
+        {{-- Articles similaires --}}
         <h3>📚 Articles similaires</h3>
         @forelse($articlesSimilaires as $similaire)
             <x-article-card :article="$similaire"/>

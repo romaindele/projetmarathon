@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Accessibilite;
 use App\Models\Article;
+use App\Models\Conclusion;
+use App\Models\Rythme;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -63,6 +66,7 @@ class ArticleController extends Controller
         }
         $article->increment('nb_vues');
         $article->load(['editeur', 'avis.user', 'likes', 'rythme', 'accessibilite', 'conclusion']);
+        $avis = $article->avis()->latest()->get();
 
         $articlesSimilaires = Article::where('id', '!=', $article->id)
             ->where('en_ligne', true)
@@ -70,6 +74,76 @@ class ArticleController extends Controller
             ->limit(3)
             ->get();
 
-        return view('articles.show', compact('article', 'articlesSimilaires'));
+        return view('articles.show', compact('article', 'avis', 'articlesSimilaires'));
     }
+
+
+
+    public function create()
+    {
+        return view('articles.create', [
+            'rythmes' => Rythme::all(),
+            'accessibilites' => Accessibilite::all(),
+            'conclusions' => Conclusion::all(),
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'titre' => 'required|string|max:255',
+            'resume' => 'required|string',
+            'texte' => 'required|string',
+            'image' => 'required|image|max:2048',
+            'media' => 'required|mimes:mp3,wav,ogg|max:10240', // obligatoire
+            'rythme_id' => 'required|exists:rythmes,id',
+            'accessibilite_id' => 'required|exists:accessibilites,id',
+            'conclusion_id' => 'required|exists:conclusions,id',
+        ]);
+
+        // Upload des fichiers
+        $validated['image'] = $request->file('image')->store('images', 'public');
+        $validated['media'] = $request->file('media')->store('audio', 'public');
+
+        $validated['user_id'] = auth()->id();
+        $validated['en_ligne'] = 1;
+        $validated['nb_vues'] = 0;
+
+        Article::create($validated);
+
+        return redirect()->route('articles.index')->with('success', 'Article créé avec succès !');
+    }
+    public function like(Request $request, Article $article)
+    {
+        $user = auth()->user();
+
+        if ($request->nature === 'remove') {
+            $user->likes()->detach($article->id);
+            return back();
+        }
+
+        $nature = $request->nature === 'like' ? 1 : 0;
+
+        $user->likes()->syncWithoutDetaching([
+            $article->id => ['nature' => $nature]
+        ]);
+
+        return back();
+    }
+
+    public function comment(Request $request, Article $article)
+    {
+        $request->validate([
+            'contenu' => 'required|string|max:1000',
+        ]);
+
+        $article->avis()->create([
+            'user_id' => auth()->id(),
+            'contenu' => $request->contenu,
+        ]);
+
+        return back()->with('success', 'Commentaire ajouté !');
+    }
+
+
 }
