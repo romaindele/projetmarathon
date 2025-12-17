@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\FollowController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UserController;
 use App\Models\User;
@@ -43,4 +44,12 @@ Route::post('/users/{user}/follow', [FollowController::class, 'store'])
     ->middleware('auth')
     ->name('users.follow');
 
-Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
+
+// Page profil personnel
+Route::get('/profile', [UserController::class, 'profile'])->name('profile');
+
+// Page édition du profil
+Route::get('/profile/edit', [UserController::class, 'editProfile'])->name('profile.edit');
+Route::post('/profile/edit', [UserController::class, 'updateProfile'])->name('profile.update');
+Route::put('/profile/edit', [UserController::class, 'updateProfile'])->name('profile.update');
+

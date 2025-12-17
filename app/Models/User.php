@@ -81,9 +81,11 @@ class User extends Authenticatable
         return $this->belongsToMany(Article::class, 'likes')->wherePivot('nature', true);
     }
 
-    // Getter pour l'avatar (optionnel)
-    public function getAvatarUrlAttribute() {
-        return $this->avatar ?? asset('storage/images/no-profile-picture.png');
+
+    public function getAvatarUrlAttribute()
+    {
+        return $this->avatar ?: env('APP_URL') . '/storage/images/no-profile-picture.png';
     }
+
 
 }

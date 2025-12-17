@@ -1,6 +1,7 @@
 @extends('layout.app')
 
 @section('contenu')
+    <img src="{{ $user->avatar }}" alt="Avatar" style="width:100px; border-radius:50%;">
 
     <h1>Profil de {{ $user->name }}</h1>
 
