@@ -15,6 +15,10 @@ a {
     color: #1f1636;
 }
 
+.b{
+    color: cadetblue;
+}
+
 .j{
     background-color: #efc922;
     padding: 0.5rem;
@@ -198,6 +202,61 @@ nav {
     transform: scale(1.1);
 }
 
+/*************** FOrmulaire *************/
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background-color: #ff66c4;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px cadetblue;
+    width: 300px;
+    border: none;
+    margin: 3rem;
+}
+
+input {
+    width: 100%;               /* prend toute la largeur disponible */
+    border: none;              /* supprime les bordures classiques */
+    border-bottom: 1px solid cadetblue; /* ligne en bas */
+    padding: 8px 0;            /* espace vertical à l'intérieur */
+    font-size: 16px;
+    outline: none;             /* supprime le contour au focus par défaut */
+    transition: border-color 0.3s;
+    background-color: #ff66c4;
+}
+
+::placeholder {
+    color: #1f1636; /* couleur du texte du placeholder */
+    opacity: 1; /* pour s'assurer que la couleur est appliquée */
+}
+
+input:focus {
+    border-bottom: 2px solid #1f1636; /* couleur accentuée au focus */
+}
+
+.remember{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.r{
+    width: 200%;
+}
+.btn{
+    background-color: #1f1636;
+    color: #ff66c4;
+    border: 1px solid cadetblue;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
 
 /*************** Footer *************/
 footer {
