@@ -4,17 +4,30 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ArticleController extends Controller
 {
     public function show(Article $article)
     {
+
+        if (!$article->en_ligne && (!Auth::check() || Auth::id() !== $article->editeur->id)) {
+            abort(403);
+        }
+
         $article->increment('nb_vues');
 
-        // Charger les relations utiles
+
         $article->load(['editeur', 'avis.user', 'likes', 'rythme', 'accessibilite', 'conclusion']);
 
-        return view('articles.show', compact('article'));
+
+        $articlesSimilaires = Article::where('id', '!=', $article->id)
+            ->where('en_ligne', true)
+            ->where('rythme_id', $article->rythme_id)
+            ->limit(3)
+            ->get();
+
+        return view('articles.show', compact('article', 'articlesSimilaires'));
     }
 
     public function index()

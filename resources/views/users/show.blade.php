@@ -1,6 +1,5 @@
-@extends('layout.app')
-
-@section('contenu')
+<x-layout.app>
+    <img src="{{ $user->avatar }}" alt="Avatar" style="width:100px; border-radius:50%;">
 
     <h1>Profil de {{ $user->name }}</h1>
 
@@ -50,4 +49,4 @@
         </ul>
     @endif
 
-@endsection
+</x-layout.app>
