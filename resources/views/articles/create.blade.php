@@ -62,7 +62,10 @@
             <label for="rythme_id">Rythme :</label><br>
             <select id="rythme_id" name="rythme_id" required>
                 @foreach ($rythmes as $rythme)
-                    <option value="{{ $rythme->id }}"> {{ $rythme->id }} </option>
+                    <option value="{{ $rythme->id }}"
+                            @if(old('rythme_id') == $rythme->id) selected @endif>
+                        {{ $rythme->texte }}
+                    </option>
                 @endforeach
             </select>
         </p>
@@ -72,7 +75,10 @@
             <label for="accessibilite_id">Accessibilité :</label><br>
             <select id="accessibilite_id" name="accessibilite_id" required>
                 @foreach ($accessibilites as $accessibilite)
-                    <option value="{{ $accessibilite->id }}"> {{ $accessibilite->id }}</option>
+                    <option value="{{ $accessibilite->id }}"
+                            @if(old('accessibilite_id') == $accessibilite->id) selected @endif>
+                        {{ $accessibilite->texte }}
+                    </option>
                 @endforeach
             </select>
         </p>
@@ -82,7 +88,10 @@
             <label for="conclusion_id">Conclusion :</label><br>
             <select id="conclusion_id" name="conclusion_id" required>
                 @foreach ($conclusions as $conclusion)
-                    <option value="{{ $conclusion->id }}"> {{ $conclusion->id }}</option>
+                    <option value="{{ $conclusion->id }}"
+                            @if(old('conclusion_id') == $conclusion->id) selected @endif>
+                        {{ $conclusion->texte }}
+                    </option>
                 @endforeach
             </select>
         </p>

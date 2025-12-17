@@ -33,6 +33,7 @@ class ArticleController extends Controller
         return view('articles.show', compact('article', 'articlesSimilaires'));
     }
 
+
     public function index()
     {
         $articles = Article::with(['editeur', 'rythme', 'accessibilite'])
@@ -67,7 +68,7 @@ class ArticleController extends Controller
 
         // Upload des fichiers
         $validated['image'] = $request->file('image')->store('images', 'public');
-        $validated['media'] = $request->file('media')->store('media', 'public');
+        $validated['media'] = $request->file('media')->store('audio', 'public');
 
         $validated['user_id'] = auth()->id();
         $validated['en_ligne'] = 1;
