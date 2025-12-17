@@ -17,7 +17,11 @@ class ArticleController extends Controller
           //  abort(403);
         //}
         $article->increment('nb_vues');
+
+
         $article->load(['editeur', 'avis.user', 'likes', 'rythme', 'accessibilite', 'conclusion']);
+
+
         $articlesSimilaires = Article::where('id', '!=', $article->id)
             ->where('en_ligne', true)
             ->where('rythme_id', $article->rythme_id)
@@ -86,6 +90,24 @@ class ArticleController extends Controller
         return redirect()
             ->route('articles.show', $article)
             ->with('success', 'Article modifié avec succès');
+    }
+
+    public function like(Request $request, Article $article)
+    {
+        $user = auth()->user();
+
+        if ($request->nature === 'remove') {
+            $user->likes()->detach($article->id);
+            return back();
+        }
+
+        $nature = $request->nature === 'like' ? 1 : 0;
+
+        $user->likes()->syncWithoutDetaching([
+            $article->id => ['nature' => $nature]
+        ]);
+
+        return back();
     }
 
 }

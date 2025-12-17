@@ -15,16 +15,18 @@
     @endforelse
 
     <h2>Articles aimés</h2>
-    @if($articles_likes->isEmpty())
+
+    @if($user->likedArticles->isEmpty())
         <p>Aucun article aimé</p>
     @else
 
-        <p>
-            {{ $user->likedArticles->count() }}
-        </p>
-
-
+        <ul>
+            @foreach($user->likedArticles as $article)
+                <li>{{ $article->titre }}</li>
+            @endforeach
+        </ul>
     @endif
+
 
     <h2>Abonnements</h2>
     <ul>
