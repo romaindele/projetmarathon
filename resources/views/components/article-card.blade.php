@@ -1,4 +1,4 @@
-<div class="article-card" style="border:1px solid #ccc; padding:15px; margin-bottom:20px">
+<div class="article-card" style="padding:15px; margin-bottom:20px">
 
     {{-- Image --}}
     <img src="{{  $article->image }}"
