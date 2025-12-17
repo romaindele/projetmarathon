@@ -9,12 +9,6 @@
         >
 
 
-        <button type="button" data-bs-toggle="modal" data-bs-target="#deleteModal">
-            Supprimer l'article
-        </button>
-
-
-
         {{-- Audio --}}
         @if($article->media)
             <audio controls style="width:100%">
@@ -23,9 +17,7 @@
             </audio>
         @endif
 
-
         <h1>{{ $article->titre }}</h1>
-
         <p>
             Écrit par <strong>{{ optional($article->editeur)->name ?? 'Auteur inconnu' }}</strong>
             • {{ $article->created_at->format('d/m/Y') }}
@@ -49,7 +41,6 @@
                     <strong>Rythme :</strong> {{ $article->rythme->texte }}
                 </li>
             @endif
-
             @if($article->accessibilite)
                 <li>
                     @if($article->accessibilite->image)
@@ -60,7 +51,6 @@
             @endif
 
         </ul>
-
 
         {{-- Conclusion --}}
         @if($article->conclusion)
@@ -78,11 +68,12 @@
 
         {{-- Like / Dislike utilisateur --}}
         @auth
+            @php
+                $userVote = $article->likes->firstWhere('id', auth()->id());
+            @endphp
+
             <form method="POST" action="{{ route('articles.like', $article->id) }}" style="display:inline">
                 @csrf
-                @php
-                    $userVote = $article->likes->firstWhere('id', auth()->id());
-                @endphp
                 <button type="submit" name="nature" value="{{ optional($userVote)?->pivot?->nature === 1 ? 'remove' : 'like' }}">
                     {{ optional($userVote)?->pivot?->nature === 1 ? 'Je n’aime plus' : 'J’aime' }}
                 </button>
@@ -96,23 +87,35 @@
             </form>
         @endauth
 
-        {{-- Avis --}}
+        {{-- Formulaire de commentaire --}}
+        <h3>Ajouter un commentaire</h3>
+        @auth
+            <form method="POST" action="{{ route('articles.comment', $article->id) }}">
+                @csrf
+                <textarea name="contenu" rows="4" placeholder="Écrire un commentaire..." required></textarea>
+                <button type="submit">Commenter</button>
+            </form>
+        @else
+            <p>Vous devez être connecté pour commenter.</p>
+        @endauth
+
         <h3>Avis :</h3>
-        @forelse($article->avis as $avis)
-            <div class="avis">
-                <strong>{{ $avis->user->name }} :</strong>
-                <p>{{ $avis->contenu }}</p>
+        @forelse($avis as $commentaire)
+            <div class="avis" style="margin-bottom:1rem; padding:0.5rem; border-bottom:1px solid #ccc;">
+                <strong>{{ $commentaire->user->name }}</strong>
+                <span style="color:gray; font-size:0.9rem;">• {{ $commentaire->created_at->format('d/m/Y H:i') }}</span>
+                <p>{{ $commentaire->contenu }}</p>
             </div>
         @empty
             <p>Aucun avis pour le moment.</p>
         @endforelse
 
+        <button type="button" data-bs-toggle="modal" data-bs-target="#deleteModal">
+            Supprimer l'article
+        </button>
 
         <a href="{{ route('articles.edit', $article->id) }}" Modifier l'article</a>
         <br>
-
-
-
 
         {{-- Articles similaires --}}
         <h3>📚 Articles similaires</h3>
@@ -147,4 +150,3 @@
     </div>
 
 </x-layout.app>
-
