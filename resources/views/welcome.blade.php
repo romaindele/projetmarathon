@@ -15,11 +15,9 @@
     @else
         <ul>
             @foreach($articles as $article)
-                <li>
-                    <a href="{{ route('article.show', $article->id) }}">
+                <a href="{{ route('articles.show', ['article' => $article->id]) }}">
                         {{ $article->titre }}
-                    </a>
-                </li>
+                </a>
             @endforeach
         </ul>
     @endif
