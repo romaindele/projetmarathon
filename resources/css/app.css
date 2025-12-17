@@ -6,8 +6,13 @@ html {
 body {
     /* Margin bottom by footer height */
     margin-bottom: 30px;
+    background-color: #1f1636;
+    font-family: "poppins";
 }
 
+h1{
+    color: #7ee4e8;
+}
 main {
     min-height: 80vh;
     display: flex;
@@ -15,6 +20,28 @@ main {
     justify-content: center;
 }
 
+/*************** Header *************/
+
+/***************Article *************/
+
+.recommendaion{
+    display: flex;
+    flex-direction: column;
+}
+
+.article-card{
+    background-color: #ff66c4;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.article-card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+
+/*************** Footer *************/
 footer {
     position: absolute;
     bottom: 0;
