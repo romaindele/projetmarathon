@@ -1,47 +1,76 @@
 <x-layout.app :title="$article->titre">
     <article class="container">
 
-        <img src="{{ $article->image}}" alt="Image de l'article" style="max-width:100%; height:auto;">
-        <audio controls style="width:100%">
-            <source src="{{ $article->media }}" type="audio/mpeg">
-            Votre navigateur ne supporte pas l’audio.
-        </audio>
+        {{-- Image de l'article --}}
+        @if($article->image)
+            <img src="{{ asset('storage/' . $article->image) }}" alt="Image" style="max-width:100%; height:auto;">
+        @endif
 
+        {{-- Média audio --}}
+        @if($article->media)
+            <audio controls style="width:100%">
+                <source src="{{ asset('storage/' . $article->media) }}" type="audio/mpeg">
+                Votre navigateur ne supporte pas l’audio.
+            </audio>
+        @endif
+
+        {{-- Titre et informations --}}
         <h1>{{ $article->titre }}</h1>
-
         <p>
             Écrit par <strong>{{ optional($article->editeur)->name ?? 'Auteur inconnu' }}</strong>
             • {{ $article->created_at->format('d/m/Y') }}
         </p>
 
+        {{-- Texte de l'article --}}
         <p>{!! $article->texte !!}</p>
 
-
-
+        {{-- Caractéristiques --}}
         <h3>Caractéristiques</h3>
         <div class="caracteristiques">
-            @if($article->rythme->image)
-                <img src="{{ asset('storage/' . $article->rythme->image) }}" alt="Rythme" style="width:50px">
+            @if($article->rythme)
+                <p>
+                    @if($article->rythme->image)
+                        <img src="{{ asset('storage/' . $article->rythme->image) }}" alt="Rythme" style="width:50px">
+                    @endif
+                    <strong>Rythme :</strong>
+                    <a href="{{ route('articles.byRythme', $article->rythme->id) }}">
+                        {{ $article->rythme->texte }}
+                    </a>
+                </p>
             @endif
-            <strong>Rythme :</strong> {{ $article->rythme->libelle }}
 
-            @if($article->accessibilite->image)
-                <img src="{{ asset('storage/' . $article->accessibilite->image) }}" alt="Accessibilité" style="width:50px">
+            @if($article->accessibilite)
+                <p>
+                    @if($article->accessibilite->image)
+                        <img src="{{ asset('storage/' . $article->accessibilite->image) }}" alt="Accessibilité" style="width:50px">
+                    @endif
+                    <strong>Accessibilité :</strong>
+                    <a href="{{ route('articles.byAccessibilite', $article->accessibilite->id) }}">
+                        {{ $article->accessibilite->texte }}
+                    </a>
+                </p>
             @endif
-            <strong>Accessibilité :</strong> {{ $article->accessibilite->libelle }}
         </div>
 
-        <h3>Conclusion</h3>
-        <p>{{ $article->conclusion->texte }}</p>
+        {{-- Conclusion --}}
+        @if($article->conclusion)
+            <h3>Conclusion</h3>
+            <a href="{{ route('articles.byConclusion', $article->conclusion->id) }}">
+                {{ $article->conclusion->texte }}
+            </a>
+        @endif
 
+        {{-- Statistiques --}}
         <p>👁 {{ $article->nb_vues }} vues</p>
 
+        {{-- Réactions --}}
         <h3>Réactions</h3>
         <p>
             👍 {{ $article->likes->where('pivot.nature', 'like')->count() }}
             👎 {{ $article->likes->where('pivot.nature', 'dislike')->count() }}
         </p>
 
+        {{-- Avis --}}
         <h3>Avis :</h3>
         @forelse($article->avis as $avis)
             <div class="avis">
@@ -52,6 +81,7 @@
             <p>Aucun avis pour le moment.</p>
         @endforelse
 
+        {{-- Articles similaires --}}
         <h3>📚 Articles similaires</h3>
         @forelse($articlesSimilaires as $similaire)
             <x-article-card :article="$similaire" />

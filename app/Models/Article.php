@@ -23,7 +23,6 @@ class Article extends Model
     public function accessibilite() {
         return $this->belongsTo(Accessibilite::class);
     }
-    
 
     public function conclusion() {
         return $this->belongsTo(Conclusion::class);
@@ -32,12 +31,4 @@ class Article extends Model
     public function rythme() {
         return $this->belongsTo(Rythme::class);
     }
-
-    public function show(Article $article)
-    {
-        $article->load(['rythme', 'accessibilite', 'conclusion', 'editeur']);
-        return view('articles.show', compact('article'));
-    }
-
-
 }
