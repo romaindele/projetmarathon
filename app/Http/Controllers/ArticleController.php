@@ -33,7 +33,6 @@ class ArticleController extends Controller
         return view('articles.show', compact('article', 'articlesSimilaires'));
     }
 
-
     public function index()
     {
         $articles = Article::with(['editeur', 'rythme', 'accessibilite'])
@@ -78,4 +77,22 @@ class ArticleController extends Controller
 
         return redirect()->route('articles.index')->with('success', 'Article créé avec succès !');
     }
+    public function like(Request $request, Article $article)
+    {
+        $user = auth()->user();
+
+        if ($request->nature === 'remove') {
+            $user->likes()->detach($article->id);
+            return back();
+        }
+
+        $nature = $request->nature === 'like' ? 1 : 0;
+
+        $user->likes()->syncWithoutDetaching([
+            $article->id => ['nature' => $nature]
+        ]);
+
+        return back();
+    }
+
 }
