@@ -9,11 +9,28 @@ use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
+    /**
+     * Profil de l’utilisateur connecté
+     */
     public function profile()
     {
         $user = Auth::user() ?? User::first();
         $user->load(['mesArticles', 'brouillons', 'likedArticles', 'suivis', 'suiveurs', 'avis']);
         return view('users.profile', compact('user'));
+        $user = Auth::user() ?? User::first(); // fallback pour tester sans auth
+
+        $user->load([
+            'mesArticles',
+            'brouillons',
+            'likedArticles',
+            'suivis',
+            'suiveurs',
+            'avis',
+        ]);
+
+        $articles_likes = $user->likedArticles;
+
+        return view('users.profile', compact('user', 'articles_likes'));
     }
 
     public function editProfile()

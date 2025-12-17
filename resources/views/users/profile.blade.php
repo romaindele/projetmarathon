@@ -1,6 +1,7 @@
 <x-layout.app>
-    <img src="{{ $user->avatar ?: asset('storage/images/no-profile-picture.png') }}"
+    <img src="{{ $user->avatar ? $user->avatar : Vite::asset('resources/images/no-profile-picture.png') }}"
          alt="Avatar" style="width:100px; border-radius:50%;">
+
 
     <h1>Profil de {{ $user->name }}</h1>
 
@@ -14,11 +15,16 @@
     @endforelse
 
     <h2>Articles aimés</h2>
-    @forelse($user->likedArticles as $article)
-        <x-article-card :article="$article" />
-    @empty
-        <p>Aucun article aimé.</p>
-    @endforelse
+    @if($articles_likes->isEmpty())
+        <p>Aucun article aimé</p>
+    @else
+
+        <p>
+            {{ $user->likedArticles->count() }}
+        </p>
+
+
+    @endif
 
     <h2>Abonnements</h2>
     <ul>
