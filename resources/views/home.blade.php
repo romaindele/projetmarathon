@@ -1,7 +1,8 @@
-@php use App\Models\Article; @endphp
-@extends("layout.app")
+@php
+    use App\Models\Article;
+@endphp
 
-@section('contenu')
-    La page d'un utilisateur
-
-@endsection
+<x-layout.app :title="'Page utilisateur'">
+    <h1>La page d'un utilisateur</h1>
+    <p>Voici le contenu lié à cet utilisateur.</p>
+</x-layout.app>

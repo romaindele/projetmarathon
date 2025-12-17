@@ -1,7 +1,4 @@
-@extends("layout.app")
-
-@section('contenu')
-
+<x-layout.app :title="'Liste des articles'">
     <h1>Liste des articles</h1>
 
     @forelse($articles as $article)
@@ -9,5 +6,4 @@
     @empty
         <p>Aucun article disponible.</p>
     @endforelse
-
-@endsection
+</x-layout.app>
