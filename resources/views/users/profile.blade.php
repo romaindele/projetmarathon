@@ -25,9 +25,7 @@
             @foreach($articles_likes as $article)
                 <li>
                     <a href="{{ route('articles.show', $article->id) }}">{{ $article->titre }}</a>
-                    @if($article->rythme)
-                        - Rythme : {{ $article->rythme->texte }}
-                    @endif
+
                 </li>
             @endforeach
         </ul>

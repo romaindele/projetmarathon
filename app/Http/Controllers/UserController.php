@@ -14,20 +14,45 @@ class UserController extends Controller
      */
     public function profile()
     {
-        $user = Auth::user();
+        $user = Auth::user() ?? User::first(); // fallback si pas connecté
 
-        // Précharger les relations nécessaires
+        // Précharger relations nécessaires
         $user->load([
             'brouillons',
-            'likedArticles.rythme', // précharge la relation rythme pour les articles likés
+            'likes.rythme',
             'suivis',
             'suiveurs',
         ]);
 
-        $articles_likes = $user->likedArticles; // articles aimés filtrés nature = 1
+        // Articles aimés (nature = 'like')
+        $articles_likes = $user->likes->filter(fn($a) => $a->pivot->nature === 'like');
 
-        return view('users.profile', compact('user', 'articles_likes'));
+        // Rythme préféré
+        $rythmePref = $articles_likes
+            ->filter(fn($a) => $a->rythme)
+            ->groupBy(fn($a) => $a->rythme->texte)
+            ->map(fn($g) => $g->count())
+            ->sortDesc()
+            ->keys()
+            ->first();
+
+        // Compter abonnés / abonnements
+        $suiveurs_count = $user->suiveurs()->count();
+        $suivis_count = $user->suivis()->count();
+
+        // Vérifier si l’utilisateur connecté suit ce profil (ici toujours vrai car c’est le profil connecté)
+        $est_suivi = false; // inutile sur son propre profil
+
+        return view('users.profile', compact(
+            'user',
+            'articles_likes',
+            'rythmePref',
+            'suiveurs_count',
+            'suivis_count',
+            'est_suivi'
+        ));
     }
+
 
 
     /**
