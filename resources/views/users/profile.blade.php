@@ -15,11 +15,16 @@
     @endforelse
 
     <h2>Articles aimés</h2>
-    @forelse($user->likedArticles as $article)
-        <x-article-card :article="$article" />
-    @empty
-        <p>Aucun article aimé.</p>
-    @endforelse
+    @if($articles_likes->isEmpty())
+        <p>Aucun article aimé</p>
+    @else
+
+        <p>
+            {{ $user->likedArticles->count() }}
+        </p>
+
+
+    @endif
 
     <h2>Abonnements</h2>
     <ul>
