@@ -1,6 +1,6 @@
 <footer>
     <a href="/">
-        <img src="{{ Vite::asset('resources/images/LogoSoundWave.png') }}" alt="logo">
+        <img src="{{ Vite::asset('resources/images/LogoSoundwave.png') }}" alt="logo">
     </a>
     <div class="ListeInfo">
         <h2> BUT INFO </h2>
