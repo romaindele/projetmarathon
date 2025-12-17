@@ -2,7 +2,7 @@
 
     <div>
     {{-- Image --}}
-    <img src="{{ Vite::asset( $article->image) }}"
+    <img src="{{$article->image}}"
          alt="Image de l'article"
          style="width:200px; height:auto;">
 
