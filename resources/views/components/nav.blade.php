@@ -1,8 +1,7 @@
 <nav>
     <a href="{{ route('accueil') }}">Accueil</a>
     <a href="{{ route('articles.index') }}">Articles</a>
-    <a href="{{ route('test-vite') }}">Test Vite</a>
-    <a href="{{ route('contact') }}">Contact</a>
+    <a href="#">Créer un article</a>
 
     @auth
 
