@@ -28,26 +28,20 @@
     @else
         <ul>
             @foreach($articles_likes as $article)
-                <li>
-                    <a href="{{ route('articles.show', $article->id) }}">
-                        {{ $article->titre ?? $article->title }}
-                    </a>
-                </li>
+                <li><a href="{{ route('articles.show', $article->id) }}">{{ $article->titre }}</a></li>
             @endforeach
         </ul>
     @endif
 
     <hr>
 
-    <h2>Rythmes & ambiances préférés</h2>
-    @if($ambiances->isEmpty())
-        <p>Aucune ambiance préférée</p>
+    <h2>Rythme préféré</h2>
+    @if($rythmePref)
+        <p>{{ $rythmePref }}</p>
     @else
-        <ul>
-            @foreach($ambiances as $ambiance)
-                <li>{{ $ambiance->name }}</li>
-            @endforeach
-        </ul>
+        <p>Aucun rythme préféré</p>
     @endif
+
+
 
 </x-layout.app>
