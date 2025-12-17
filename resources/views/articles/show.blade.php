@@ -8,7 +8,8 @@
 
 
         <p>
-            Écrit par <strong>{{ $article->user->name }}</strong>
+            Écrit par <strong>{{ $article->editeur->name }}</strong>
+
             • {{ $article->created_at->format('d/m/Y') }}
         </p>
 
