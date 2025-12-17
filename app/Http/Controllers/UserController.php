@@ -14,31 +14,59 @@ class UserController extends Controller
      */
     public function profile()
     {
-        $user = Auth::user() ?? User::first();
-        $user->load(['mesArticles', 'brouillons', 'likedArticles', 'suivis', 'suiveurs', 'avis']);
-        return view('users.profile', compact('user'));
-        $user = Auth::user() ?? User::first(); // fallback pour tester sans auth
+        $user = Auth::user() ?? User::first(); // fallback si pas connecté
 
+        // Précharger relations nécessaires
         $user->load([
-            'mesArticles',
             'brouillons',
-            'likedArticles',
+            'likes.rythme',
             'suivis',
             'suiveurs',
-            'avis',
         ]);
 
-        $articles_likes = $user->likedArticles;
+        // Articles aimés (nature = 'like')
+        $articles_likes = $user->likes->filter(fn($a) => $a->pivot->nature === 'like');
 
-        return view('users.profile', compact('user', 'articles_likes'));
+        // Rythme préféré
+        $rythmePref = $articles_likes
+            ->filter(fn($a) => $a->rythme)
+            ->groupBy(fn($a) => $a->rythme->texte)
+            ->map(fn($g) => $g->count())
+            ->sortDesc()
+            ->keys()
+            ->first();
+
+        // Compter abonnés / abonnements
+        $suiveurs_count = $user->suiveurs()->count();
+        $suivis_count = $user->suivis()->count();
+
+        // Vérifier si l’utilisateur connecté suit ce profil (ici toujours vrai car c’est le profil connecté)
+        $est_suivi = false; // inutile sur son propre profil
+
+        return view('users.profile', compact(
+            'user',
+            'articles_likes',
+            'rythmePref',
+            'suiveurs_count',
+            'suivis_count',
+            'est_suivi'
+        ));
     }
 
+
+
+    /**
+     * Afficher la page d'édition du profil
+     */
     public function editProfile()
     {
-        $user = Auth::user() ?? User::first();
+        $user = Auth::user();
         return view('users.edit', compact('user'));
     }
 
+    /**
+     * Mettre à jour le profil
+     */
     public function updateProfile(Request $request)
     {
         $user = Auth::user();
@@ -70,26 +98,25 @@ class UserController extends Controller
         return redirect()->route('profile')->with('success', 'Profil mis à jour avec succès !');
     }
 
+    /**
+     * Afficher le profil d’un autre utilisateur
+     */
     public function show(User $user)
     {
         $authUser = Auth::user();
 
-        // Récupère les articles que l'utilisateur a likés
         $articlesLikes = $user->likes()
-            ->wherePivot('nature', 1) // <-- change 'like' en 1
+            ->wherePivot('nature', 1)
             ->with('rythme')
             ->get();
 
-
-        // Trouve le rythme le plus aimé
         $rythmePref = $articlesLikes
-            ->filter(fn($a) => $a->rythme) // ignore les articles sans rythme
-            ->groupBy(fn($a) => $a->rythme->texte) // groupe par texte du rythme
-            ->map(fn($group) => $group->count()) // compte combien d'articles pour chaque rythme
+            ->filter(fn($a) => $a->rythme)
+            ->groupBy(fn($a) => $a->rythme->texte)
+            ->map(fn($group) => $group->count())
             ->sortDesc()
             ->keys()
-            ->first(); // prend le rythme le plus aimé
-
+            ->first();
 
         return view('users.show', [
             'user' => $user,
@@ -102,6 +129,4 @@ class UserController extends Controller
                 : false,
         ]);
     }
-
-
 }

@@ -9,16 +9,19 @@
 
     @auth
         @if(Auth::id() !== $user->id)
-            @if(!$est_suivi)
-                <form method="POST" action="{{ route('users.follow', $user->id) }}">
-                    @csrf
-                    <button type="submit">Suivre</button>
-                </form>
-            @else
-                <p>Vous suivez déjà cet utilisateur</p>
-            @endif
+            <form method="POST" action="{{ route('users.follow', $user->id) }}">
+                @csrf
+                <button type="submit">
+                    @if($est_suivi)
+                        Se désabonner
+                    @else
+                        Suivre
+                    @endif
+                </button>
+            </form>
         @endif
     @endauth
+
 
     <hr>
 
