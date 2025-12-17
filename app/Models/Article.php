@@ -29,8 +29,9 @@ class Article extends Model
         return $this->belongsTo(Conclusion::class);
     }
 
-    public function rythme() {
-        return $this->belongsTo(Rythme::class);
+    public function rythme()
+    {
+        return $this->belongsTo(Rythme::class, 'rythme_id');
     }
 
 
@@ -50,6 +51,11 @@ class Article extends Model
     {
         return $this->usersLikes->where('pivot.nature', 'dislike')->count();
     }
+    public function ambiance() {
+        return $this->belongsTo(Ambiance::class); // si tu as un modèle Ambiance
+    }
+
+
 
 
 
