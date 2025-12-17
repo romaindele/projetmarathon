@@ -8,11 +8,12 @@
 @vite(["resources/css/normalize.css", 'resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
-<header>Ma super application</header>
+<header>Ma super application
+<img src="{{Vite::asset('resources/images/logo.jpg')}}"></header>
 <nav>
     <a href="{{route('accueil')}}">Accueil</a>
     <a href="{{route('test-vite')}}">Test Vite</a>
-    <a href="#">Contact</a>
+    <a href="{{route('contact')}}">Contact</a>
 
     @auth
         {{Auth::user()->name}}
