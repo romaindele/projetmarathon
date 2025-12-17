@@ -5,9 +5,13 @@ html {
 }
 body {
     /* Margin bottom by footer height */
-    margin-bottom: 30px;
     background-color: #1f1636;
     font-family: "poppins";
+}
+
+a {
+    color: #7ee4e8;
+    text-decoration: none;
 }
 
 h1{
@@ -24,15 +28,26 @@ main {
 
 /***************Article *************/
 
-.recommendaion{
+.recommendation{
     display: flex;
     flex-direction: column;
+}
+
+.article-list{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px;
 }
 
 .article-card{
     background-color: #ff66c4;
     border-radius: 20px;
     box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
 }
 
 .article-card:hover{
@@ -46,7 +61,7 @@ footer {
     width: 100%;
     display:flex;
     /* Set the fixed height of the footer here */
-    height: 170px;
+    height: 190px;
     background-color: #ff66c4;
     justify-content:space-around;
     align-items:center;
@@ -60,8 +75,9 @@ footer ul {
 
 footer img {
     width:200px;
-    align-self:center;
+    margin-top:10%;
 }
+
 
 .app-info {
     font-weight: bold;
