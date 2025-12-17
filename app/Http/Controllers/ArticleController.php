@@ -39,4 +39,14 @@ class ArticleController extends Controller
 
         return view('articles.index', compact('articles'));
     }
+
+    public function create()
+    {
+        return view('articles.create', [
+            'rythmes' => Rythme::all(),
+            'accessibilites' => Accessibilite::all(),
+            'conclusions' => Conclusion::all(),
+        ]);
+    }
+
 }

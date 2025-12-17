@@ -53,3 +53,11 @@ Route::get('/profile/edit', [UserController::class, 'editProfile'])->name('profi
 Route::post('/profile/edit', [UserController::class, 'updateProfile'])->name('profile.update');
 Route::put('/profile/edit', [UserController::class, 'updateProfile'])->name('profile.update');
 
+//Articles
+
+Route::get('/articles/create', [ArticleController::class, 'create'])
+    ->middleware('auth');
+
+Route::post('/articles', [ArticleController::class, 'store'])
+    ->name('articles.store')
+    ->middleware('auth');
