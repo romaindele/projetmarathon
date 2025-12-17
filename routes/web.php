@@ -4,10 +4,9 @@ use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\FollowController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UserController;
-use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
-
+// Pages publiques
 Route::get('/', function () {
     return view('welcome');
 })->name("accueil");
@@ -20,44 +19,43 @@ Route::get('/test-vite', function () {
     return view('test-vite');
 })->name("test-vite");
 
-Route::get('/home', function () {
-    return view('home');
-})->name("home");
-
-Route::get('/articles/{article}', [ArticleController::class, 'show'])
-    ->name('articles.show');
-
-Route::get('/articles', [ArticleController::class, 'index'])
-    ->name('articles.index');
-Route::post('/users/{user}/suivre', [SuiviController::class, 'store'])
-    ->middleware('auth');
-
+// Page home
 Route::get('/home', [HomeController::class, 'index'])
     ->middleware('auth')
     ->name('home');
 
-// Page profil d'un utilisateur
+// Profil utilisateur
 Route::get('/users/{user}', [UserController::class, 'show'])->name('users.show');
 
-// Bouton follow (POST)
+// Suivi / follow
 Route::post('/users/{user}/follow', [FollowController::class, 'store'])
     ->middleware('auth')
     ->name('users.follow');
 
-
-// Page profil personnel
+// Profil personnel et édition
 Route::get('/profile', [UserController::class, 'profile'])->name('profile');
-
-// Page édition du profil
 Route::get('/profile/edit', [UserController::class, 'editProfile'])->name('profile.edit');
-Route::post('/profile/edit', [UserController::class, 'updateProfile'])->name('profile.update');
-Route::put('/profile/edit', [UserController::class, 'updateProfile'])->name('profile.update');
+Route::match(['post', 'put'], '/profile/edit', [UserController::class, 'updateProfile'])->name('profile.update');
 
-//Articles
+// ----------------------------------------
+// Routes Articles
+// Important : ordre correct pour éviter 404
+// ----------------------------------------
 
+// Liste des articles
+Route::get('/articles', [ArticleController::class, 'index'])
+    ->name('articles.index');
+
+// Formulaire création article
 Route::get('/articles/create', [ArticleController::class, 'create'])
-    ->middleware('auth');
+    ->middleware('auth')
+    ->name('articles.create');
 
+// Stockage nouvel article
 Route::post('/articles', [ArticleController::class, 'store'])
-    ->name('articles.store')
-    ->middleware('auth');
+    ->middleware('auth')
+    ->name('articles.store');
+
+// Détail article (DOIT être à la fin)
+Route::get('/articles/{article}', [ArticleController::class, 'show'])
+    ->name('articles.show');

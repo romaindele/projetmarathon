@@ -1,62 +1,93 @@
-<x-layout.app>
+<x-layout.app :title="'Créer un article'">
+
+    @if($errors->any())
+        <div style="color:red">
+            <ul>
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    @if(session('success'))
+        <div style="color:green">
+            {{ session('success') }}
+        </div>
+    @endif
 
     <h1>Créer un article</h1>
+
+
+    {{-- Lien vers la liste des articles --}}
+    <p>
+        <a href="{{ route('articles.index') }}">⬅ Retour à la liste des articles</a>
+    </p>
 
     <form action="{{ route('articles.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
 
+        {{-- Titre --}}
         <p>
-            <label>Titre :</label><br>
-            <input type="text" name="titre" required>
+            <label for="titre">Titre :</label><br>
+            <input type="text" id="titre" name="titre" required>
         </p>
 
+        {{-- Résumé --}}
         <p>
-            <label>Résumé :</label><br>
-            <textarea name="resume" required></textarea>
+            <label for="resume">Résumé :</label><br>
+            <textarea id="resume" name="resume" required></textarea>
         </p>
 
+        {{-- Texte --}}
         <p>
-            <label>Texte :</label><br>
-            <textarea name="texte" required></textarea>
+            <label for="texte">Texte :</label><br>
+            <textarea id="texte" name="texte" required></textarea>
         </p>
 
+        {{-- Photo d’accroche --}}
         <p>
-            <label>Photo d’accroche :</label><br>
-            <input type="file" name="image" required>
+            <label for="image">Photo d’accroche :</label><br>
+            <input type="file" id="image" name="image" accept="image/*" required>
         </p>
 
+        {{-- Média son --}}
         <p>
-            <label>Média son :</label><br>
-            <input type="file" name="media" required>
+            <label for="media">Média son :</label><br>
+            <input type="file" id="media" name="media" accept="audio/*" required>
         </p>
 
+        {{-- Rythme --}}
         <p>
-            <label>Rythme :</label><br>
-            <select name="rythme_id" required>
+            <label for="rythme_id">Rythme :</label><br>
+            <select id="rythme_id" name="rythme_id" required>
                 @foreach ($rythmes as $rythme)
-                    <option value="{{ $rythme->id }}">{{ $rythme->libelle }}</option>
+                    <option value="{{ $rythme->id }}"> {{ $rythme->id }} </option>
                 @endforeach
             </select>
         </p>
 
+        {{-- Accessibilité --}}
         <p>
-            <label>Accessibilité :</label><br>
-            <select name="accessibilite_id" required>
+            <label for="accessibilite_id">Accessibilité :</label><br>
+            <select id="accessibilite_id" name="accessibilite_id" required>
                 @foreach ($accessibilites as $accessibilite)
-                    <option value="{{ $accessibilite->id }}">{{ $accessibilite->libelle }}</option>
+                    <option value="{{ $accessibilite->id }}"> {{ $accessibilite->id }}</option>
                 @endforeach
             </select>
         </p>
 
+        {{-- Conclusion --}}
         <p>
-            <label>Conclusion :</label><br>
-            <select name="conclusion_id" required>
+            <label for="conclusion_id">Conclusion :</label><br>
+            <select id="conclusion_id" name="conclusion_id" required>
                 @foreach ($conclusions as $conclusion)
-                    <option value="{{ $conclusion->id }}">{{ $conclusion->libelle }}</option>
+                    <option value="{{ $conclusion->id }}"> {{ $conclusion->id }}</option>
                 @endforeach
             </select>
         </p>
 
+        {{-- Bouton de soumission --}}
         <button type="submit">Créer l’article</button>
     </form>
 
