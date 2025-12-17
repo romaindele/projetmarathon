@@ -1,10 +1,13 @@
-<div class="article-card" style="border:1px solid #ccc; padding:15px; margin-bottom:20px">
+<div class="article-card" style="padding:15px; margin-bottom:20px">
 
+    <div>
     {{-- Image --}}
     <img src="{{  $article->image }}"
          alt="Image de l'article"
          style="width:200px; height:auto;">
 
+    </div>
+    <div>
     <h2>{{ $article->titre }}</h2>
 
     <p>{{ $article->resume }}</p>
@@ -33,5 +36,6 @@
     <a href="{{ route('articles.show', $article) }}">
         Lire l’article →
     </a>
+    </div>
 
 </div>
