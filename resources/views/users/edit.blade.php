@@ -38,12 +38,14 @@
         <br><br>
 
         <!-- Avatar -->
-        <label for="avatar">Avatar :</label><br>
+        <label>Avatar actuel :</label><br>
+        <img src="{{ $user->avatar ? $user->avatar : Vite::asset('resources/images/no-profile-picture.png') }}"
+             alt="Avatar">
+        <label for="avatar">Changer l'avatar :</label><br>
         <input type="file" id="avatar" name="avatar">
         @error('avatar')
         <p style="color:red;">{{ $message }}</p>
         @enderror
-        <br><br>
 
         <button type="submit">Enregistrer les modifications</button>
     </form>
