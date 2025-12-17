@@ -26,9 +26,11 @@
             {!! $article->texte !!}
         </div>
 
+        {{-- Résumé --}}
         <h3>Résumé</h3>
         <p>{{ $article->resume }}</p>
 
+        {{-- Caractéristiques --}}
         <h3>Caractéristiques</h3>
         <div class="caracteristiques">
             <ul>
@@ -59,11 +61,6 @@
                 </p>
             @endif
 
-            @if($article->media)
-                <li>
-                    <strong>Média :</strong> <a href="{{ $article->media }}" target="_blank">Voir le média</a>
-                </li>
-            @endif
         </ul>
 
         </div>
@@ -129,6 +126,12 @@
             <p>Aucun avis pour le moment.</p>
         @endforelse
 
+        <button type="button" data-bs-toggle="modal" data-bs-target="#deleteModal">
+            Supprimer l'article
+        </button>
+
+        <a href="{{ route('articles.edit', $article->id) }}" Modifier l'article>
+        <br>
 
         {{-- Articles similaires --}}
         <h3>📚 Articles similaires</h3>
@@ -139,4 +142,27 @@
         @endforelse
 
     </article>
+
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">Confirmer la suppression</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-dark">
+                    Êtes-vous sûr de vouloir supprimer l'article "<strong>{{ $article->titre }}</strong>" ? Cette action est irréversible.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <form action="{{ route('articles.destroy', $article) }}" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger">Supprimer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </x-layout.app>

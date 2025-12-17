@@ -55,9 +55,8 @@ class Article extends Model
     {
         return $this->usersLikes->where('pivot.nature', 'dislike')->count();
     }
-    public function ambiance() {
-        return $this->belongsTo(Ambiance::class); // si tu as un modèle Ambiance
-    }
+
+
 
 
     public function likedByUsers()

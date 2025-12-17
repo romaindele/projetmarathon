@@ -113,6 +113,58 @@ class ArticleController extends Controller
 
         return redirect()->route('articles.index')->with('success', 'Article créé avec succès !');
     }
+    /**
+     * Formulaire de modification
+     */
+    public function edit(Article $article)
+    {
+
+
+        return view('articles.edit', [
+            'article' => $article,
+            'rythmes' => Rythme::all(),
+            'accessibilites' => Accessibilite::all(),
+            'conclusions' => Conclusion::all(),
+        ]);
+    }
+
+    /**
+     * Mise à jour de l’article
+     */
+    public function update(Request $request, Article $article)
+    {
+        //if ($article->user_id !== Auth::id()) {
+          //  abort(403);
+        //}
+
+        $validated = $request->validate([
+            'titre' => 'required|string|max:255',
+            'resume' => 'required|string',
+            'texte' => 'required|string',
+
+            'photo' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'audio' => 'nullable|mimes:mp3,wav,ogg',
+
+            'rythme_id' => 'required|exists:rythmes,id',
+            'accessibilite_id' => 'required|exists:accessibilites,id',
+            'conclusion_id' => 'required|exists:conclusions,id',
+        ]);
+
+        if ($request->hasFile('photo')) {
+            $validated['photo'] = $request->file('photo')->store('photos', 'public');
+        }
+
+        if ($request->hasFile('audio')) {
+            $validated['audio'] = $request->file('audio')->store('audios', 'public');
+        }
+
+        $article->update($validated);
+
+        return redirect()
+            ->route('articles.show', $article)
+            ->with('success', 'Article modifié avec succès');
+    }
+
     public function like(Request $request, Article $article)
     {
         $user = auth()->user();
@@ -143,6 +195,28 @@ class ArticleController extends Controller
         ]);
 
         return back()->with('success', 'Commentaire ajouté !');
+    }
+
+
+    public function destroy(Article $article)
+    {
+        // Sécurité : seul le créateur peut supprimer
+        //if ($article->user_id !== auth()->id()) {
+            //abort(403);
+        //}
+
+        // Supprimer les fichiers associés si besoin
+        if ($article->photo) {
+            @unlink(storage_path('app/public/' . $article->photo));
+        }
+        if ($article->audio) {
+            @unlink(storage_path('app/public/' . $article->audio));
+        }
+
+        $article->delete();
+
+        return redirect()->route('articles.index')
+            ->with('success', 'Article supprimé avec succès.');
     }
 
 
