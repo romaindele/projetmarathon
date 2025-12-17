@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\FollowController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LikeController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ArticleController;
 use App\Models\User;
@@ -45,3 +46,7 @@ Route::post('/users/{user}/follow', [FollowController::class, 'store'])
     ->name('users.follow');
 
 Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
+
+Route::post('/articles/{article}/like', [LikeController::class, 'toggle'])
+    ->middleware('auth')
+    ->name('articles.like');
