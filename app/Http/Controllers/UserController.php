@@ -24,7 +24,9 @@ class UserController extends Controller
             'avis',
         ]);
 
-        return view('users.profile', compact('user'));
+        $articles_likes = $user->likedArticles;
+
+        return view('users.profile', compact('user', 'articles_likes'));
     }
 
     /**
