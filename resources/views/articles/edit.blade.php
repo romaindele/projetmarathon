@@ -60,9 +60,7 @@
         </select>
 
         <button type="submit">Enregistrer les modifications</button>
-        <a href="{{ route('articles.show', $article) }}"
-           class="btn btn-secondary"
-           style="margin-left:1rem;">
+        <a href="{{ route('articles.show', $article) }}">
             Annuler
         </a>
 
