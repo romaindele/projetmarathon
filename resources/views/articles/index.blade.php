@@ -13,12 +13,26 @@
             @endforelse
         </div>
         <button class="arrow right" id="next">&#10095;</button>
-            <a href="{{ route('articles.create') }}"
-               class="inline-block bg-blue-600 text-white px-5 py-2 rounded-md hover:bg-blue-700 transition">
-                ➕ Ajouter un article
-            </a>
+
         </div>
 
 
     </section>
+
+    <script>
+        const prevBtn = document.getElementById('prev');
+        const nextBtn = document.getElementById('next');
+        const wrapper = document.querySelector('.article-wrapper');
+
+        const scrollAmount = 300; // pixels à scroller à chaque clic
+
+        prevBtn.addEventListener('click', () => {
+            wrapper.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        });
+
+        nextBtn.addEventListener('click', () => {
+            wrapper.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        });
+    </script>
+
 </x-layout.app>
