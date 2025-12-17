@@ -1,0 +1,77 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-DD0S5voX.css",
+    "src": "resources/css/app.css",
+    "isEntry": true,
+    "name": "app",
+    "names": [
+      "app.css"
+    ]
+  },
+  "resources/css/normalize.css": {
+    "file": "assets/normalize-ulgnFFAK.css",
+    "src": "resources/css/normalize.css",
+    "isEntry": true,
+    "name": "normalize",
+    "names": [
+      "normalize.css"
+    ]
+  },
+  "resources/css/test-vite.css": {
+    "file": "assets/test-vite-CwjBttwW.css",
+    "src": "resources/css/test-vite.css",
+    "isEntry": true,
+    "name": "test-vite",
+    "names": [
+      "test-vite.css"
+    ]
+  },
+  "resources/fonts/Shadows_Into_Light_Two/OFL.txt": {
+    "file": "assets/OFL-CZQW4Fh8.txt",
+    "src": "resources/fonts/Shadows_Into_Light_Two/OFL.txt"
+  },
+  "resources/fonts/Shadows_Into_Light_Two/ShadowsIntoLightTwo-Regular.ttf": {
+    "file": "assets/ShadowsIntoLightTwo-Regular-DCrC62n8.ttf",
+    "src": "resources/fonts/Shadows_Into_Light_Two/ShadowsIntoLightTwo-Regular.ttf"
+  },
+  "resources/images/LogoSoundwave.png": {
+    "file": "assets/LogoSoundwave-Cnyluadt.png",
+    "src": "resources/images/LogoSoundwave.png"
+  },
+  "resources/images/arbre.jpg": {
+    "file": "assets/arbre-Bjiu0X21.jpg",
+    "src": "resources/images/arbre.jpg"
+  },
+  "resources/images/favicon.ico": {
+    "file": "assets/favicon-7t-glTTq.ico",
+    "src": "resources/images/favicon.ico"
+  },
+  "resources/images/logo.jpg": {
+    "file": "assets/logo-DoysXC3N.jpg",
+    "src": "resources/images/logo.jpg"
+  },
+  "resources/images/logo1000x1000.jpg": {
+    "file": "assets/logo1000x1000-BlJs_mGU.jpg",
+    "src": "resources/images/logo1000x1000.jpg"
+  },
+  "resources/images/no-profile-picture.png": {
+    "file": "assets/no-profile-picture-CjvVk33h.png",
+    "src": "resources/images/no-profile-picture.png"
+  },
+  "resources/images/surfer.jpg": {
+    "file": "assets/surfer-B950RY52.jpg",
+    "src": "resources/images/surfer.jpg"
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-l0sNRNKZ.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  },
+  "resources/js/test-vite.js": {
+    "file": "assets/test-vite-CnPhyOTM.js",
+    "name": "test-vite",
+    "src": "resources/js/test-vite.js",
+    "isEntry": true
+  }
+}
