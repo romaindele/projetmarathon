@@ -1,4 +1,7 @@
-<header class="site-header">
-    <h1>SoundWave</h1>
-    <img src="{{ Vite::asset('resources/images/logo.jpg') }}" alt="Logo" class="logo">
+<header>
+   <div>
+        <img src="{{ Vite::asset('resources/images/LogoSoundwave.png') }}" alt="Logo">
+        <img class="txt" src="{{ Vite::asset('resources/images/SoundWave@4x.png') }}" alt="Code Marathon 2025">
+        <img class="user" src="{{ Vite::asset('resources/images/User+Rond.png') }}" alt="Logo">
+    </div>
 </header>
