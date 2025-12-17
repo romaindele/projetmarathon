@@ -3,6 +3,7 @@
 use App\Http\Controllers\FollowController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\ArticleController;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
 
@@ -29,6 +30,11 @@ Route::post('/users/{user}/suivre', [SuiviController::class, 'store'])
 Route::get('/home', [HomeController::class, 'index'])
     ->middleware('auth')
     ->name('home');
+Route::get('/articles/{article}', [ArticleController::class, 'show'])
+    ->name('articles.show');
+
+Route::get('/articles', [ArticleController::class, 'index'])
+    ->name('articles.index');
 
 // Page profil d'un utilisateur
 Route::get('/users/{user}', [UserController::class, 'show'])->name('users.show');
