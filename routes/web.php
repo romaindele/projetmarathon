@@ -40,3 +40,7 @@ Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('art
 Route::post('/articles/{article}/like', [LikeController::class, 'toggle'])
     ->middleware('auth')
     ->name('articles.like');
+
+Route::post('/articles/{article}/comment', [App\Http\Controllers\ArticleController::class, 'comment'])
+    ->middleware('auth')
+    ->name('articles.comment');

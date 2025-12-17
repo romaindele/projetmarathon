@@ -13,16 +13,16 @@ class ArticleController extends Controller
 {
     public function show(Article $article)
     {
+        $article->load([
+            'editeur',
+            'rythme',
+            'accessibilite',
+            'conclusion',
+            'avis.user' // important pour les commentaires
+        ]);
 
-        if (!$article->en_ligne && (!Auth::check() || Auth::id() !== $article->editeur->id)) {
-            abort(403);
-        }
-
-        $article->increment('nb_vues');
-
-
-        $article->load(['editeur', 'avis.user', 'likes', 'rythme', 'accessibilite', 'conclusion']);
-
+        // Trier les avis du plus récent au plus ancien
+        $avis = $article->avis()->latest()->get();
 
         $articlesSimilaires = Article::where('id', '!=', $article->id)
             ->where('en_ligne', true)
@@ -30,8 +30,9 @@ class ArticleController extends Controller
             ->limit(3)
             ->get();
 
-        return view('articles.show', compact('article', 'articlesSimilaires'));
+        return view('articles.show', compact('article', 'avis', 'articlesSimilaires'));
     }
+
 
     public function index()
     {
@@ -94,5 +95,20 @@ class ArticleController extends Controller
 
         return back();
     }
+
+    public function comment(Request $request, Article $article)
+    {
+        $request->validate([
+            'contenu' => 'required|string|max:1000',
+        ]);
+
+        $article->avis()->create([
+            'user_id' => auth()->id(),
+            'contenu' => $request->contenu,
+        ]);
+
+        return back()->with('success', 'Commentaire ajouté !');
+    }
+
 
 }
