@@ -49,24 +49,12 @@ Route::get('/home', [HomeController::class, 'index'])
     ->middleware('auth')
     ->name('home');
 
-// Page profil d'un utilisateur
-Route::get('/users/{user}', [UserController::class, 'show'])->name('users.show');
-
-// Bouton follow (POST)
-Route::post('/users/{user}/follow', [FollowController::class, 'store'])
-    ->middleware('auth')
-    ->name('users.follow');
-
-
-// Page profil personnel
+// Profil
 Route::get('/profile', [UserController::class, 'profile'])->name('profile');
-
-// Page édition du profil
 Route::get('/profile/edit', [UserController::class, 'editProfile'])->name('profile.edit');
-Route::post('/profile/edit', [UserController::class, 'updateProfile'])->name('profile.update');
-Route::put('/profile/edit', [UserController::class, 'updateProfile'])->name('profile.update');
+Route::match(['post', 'put'], '/profile/edit', [UserController::class, 'updateProfile'])->name('profile.update');
 
-// Page profil d'un utilisateur
+// Users
 Route::get('/users/{user}', [UserController::class, 'show'])->name('users.show');
 
 // Bouton follow (POST)
@@ -74,6 +62,14 @@ Route::post('/users/{user}/follow', [FollowController::class, 'store'])
     ->middleware('auth')
     ->name('users.follow');
 
+// Articles
+Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
+Route::get('/articles/create', [ArticleController::class, 'create'])
+    ->middleware('auth')
+    ->name('articles.create');
+Route::post('/articles', [ArticleController::class, 'store'])
+    ->middleware('auth')
+    ->name('articles.store');
 Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
 
 Route::post('/articles/{article}/like', [LikeController::class, 'toggle'])

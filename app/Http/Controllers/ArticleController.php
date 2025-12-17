@@ -40,6 +40,41 @@ class ArticleController extends Controller
 
         return view('articles.index', compact('articles'));
     }
+
+    public function create()
+    {
+        return view('articles.create', [
+            'rythmes' => Rythme::all(),
+            'accessibilites' => Accessibilite::all(),
+            'conclusions' => Conclusion::all(),
+        ]);
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'titre' => 'required|string|max:255',
+            'resume' => 'required|string',
+            'texte' => 'required|string',
+            'image' => 'required|image|max:2048',
+            'media' => 'required|mimes:mp3,wav,ogg|max:10240', // obligatoire
+            'rythme_id' => 'required|exists:rythmes,id',
+            'accessibilite_id' => 'required|exists:accessibilites,id',
+            'conclusion_id' => 'required|exists:conclusions,id',
+        ]);
+
+        // Upload des fichiers
+        $validated['image'] = $request->file('image')->store('images', 'public');
+        $validated['media'] = $request->file('media')->store('audio', 'public');
+
+        $validated['user_id'] = auth()->id();
+        $validated['en_ligne'] = 1;
+        $validated['nb_vues'] = 0;
+
+        Article::create($validated);
+
+        return redirect()->route('articles.index')->with('success', 'Article créé avec succès !');
+    }
     /**
      * Formulaire de modification
      */

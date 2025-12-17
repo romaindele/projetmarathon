@@ -2,15 +2,24 @@
     <article class="container">
 
         {{-- Image principale --}}
-        <img src="{{ asset($article->image) }}" alt="Image de l'article" style="max-width:100%; height:auto;">
+        <img
+                src="{{ file_exists(public_path('storage/' . $article->image)) ? asset('storage/' . $article->image) : (file_exists(public_path($article->image)) ? asset($article->image) : asset('images/default.jpg')) }}"
+                alt="Image de l'article"
+                style="max-width:100%; height:auto;"
+        >
+
+
+
+
 
         {{-- Audio --}}
         @if($article->media)
             <audio controls style="width:100%">
-                <source src="{{ $article->media }}" type="audio/mpeg">
+                <source src="{{ file_exists(public_path('storage/' . $article->media)) ? asset('storage/' . $article->media) : asset($article->media) }}" type="audio/mpeg">
                 Votre navigateur ne supporte pas l’audio.
             </audio>
         @endif
+
 
         <h1>{{ $article->titre }}</h1>
 
