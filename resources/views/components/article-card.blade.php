@@ -35,7 +35,7 @@
     </p>
 
     {{-- Lien --}}
-    <a href="{{ route('articles.show', $article) }}">
+    <a href="{{ route('articles.show', $article) }}" class="j">
         Lire l’article →
     </a>
     </div>
