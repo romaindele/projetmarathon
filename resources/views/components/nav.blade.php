@@ -1,17 +1,15 @@
-<nav>
+<nav class="site-nav">
     <a href="{{ route('accueil') }}">Accueil</a>
-    <a href="{{ route('articles.index') }}">Articles</a>
     <a href="{{ route('test-vite') }}">Test Vite</a>
     <a href="{{ route('contact') }}">Contact</a>
 
     @auth
-
-        <a href="{{ route('profile') }}">{{ Auth::user()->name }}</a>
+        <span>{{ Auth::user()->name }}</span>
         <a href="{{ route('logout') }}"
-           onclick="event.preventDefault(); document.getElementById('logout').submit();">
+           onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
             Logout
         </a>
-        <form id="logout" action="{{ route('logout') }}" method="POST" style="display:none;">
+        <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none;">
             @csrf
         </form>
     @else
