@@ -2,62 +2,26 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable;
 
-    public function mesArticles() {
-        return $this->hasMany(Article::class, "user_id");
-    }
-
-    public function avis() {
-        return $this->hasMany(Avis::class, "user_id");
-    }
-
-    public function likes() {
-        return $this->belongsToMany(Article::class, 'likes');
-    }
-
-    public function suivis() {
-        return $this->belongsToMany(User::class, 'suivis', 'suiveur_id', 'suivi_id');
-    }
-
-    public function suiveurs() {
-        return $this->belongsToMany(User::class, 'suivis', 'suivi_id', 'suiveur_id');
-    }
-
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var list<string>
-     */
     protected $fillable = [
         'name',
         'email',
         'password',
+        'avatar',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var list<string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
     protected function casts(): array
     {
         return [
@@ -66,26 +30,54 @@ class User extends Authenticatable
         ];
     }
 
-    // Articles en brouillon
+    // Articles de l'utilisateur
+    public function mesArticles() {
+        return $this->hasMany(Article::class, 'user_id');
+    }
+
     public function brouillons() {
         return $this->mesArticles()->where('en_ligne', false);
     }
 
-    // Articles publiés
     public function publies() {
         return $this->mesArticles()->where('en_ligne', true);
     }
 
-    // Articles aimés (likes = true)
-    public function likedArticles() {
-        return $this->belongsToMany(Article::class, 'likes')->wherePivot('nature', true);
+    // Avis
+    public function avis() {
+        return $this->hasMany(Avis::class, 'user_id');
+    }
+
+    // Likes / Dislikes
+    // Articles aimés par l'utilisateur
+    public function likes()
+    {
+        return $this->belongsToMany(Article::class, 'likes')->withPivot('nature');
     }
 
 
-    public function getAvatarUrlAttribute()
-    {
+    public function likedArticles() {
+        return $this->likes()->wherePivot('nature', 1); // 1 = like
+    }
+
+    public function dislikedArticles() {
+        return $this->likes()->wherePivot('nature', 0); // 0 = dislike
+    }
+
+    // Suivis
+    // Users que cet utilisateur suit
+    public function suivis() {
+        return $this->belongsToMany(User::class, 'suivis', 'suiveur_id', 'suivi_id');
+    }
+
+// Users qui suivent cet utilisateur
+    public function suiveurs() {
+        return $this->belongsToMany(User::class, 'suivis', 'suivi_id', 'suiveur_id');
+    }
+
+
+    // Avatar fallback
+    public function getAvatarUrlAttribute() {
         return $this->avatar ?: env('APP_URL') . '/storage/images/no-profile-picture.png';
     }
-
-
 }
