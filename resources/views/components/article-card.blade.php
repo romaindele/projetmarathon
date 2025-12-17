@@ -2,9 +2,12 @@
 
     <div>
     {{-- Image --}}
-    <img src="{{$article->image}}"
-         alt="Image de l'article"
-         style="width:200px; height:auto;">
+        <img
+                src="{{ file_exists(public_path('storage/' . $article->image)) ? asset('storage/' . $article->image) : (file_exists(public_path($article->image)) ? asset($article->image) : asset('images/default.jpg')) }}"
+                alt="Image de l'article"
+                style="width:200px; height:auto;"
+        >
+
 
     </div>
     <div>
