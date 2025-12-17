@@ -1,6 +1,7 @@
 <div class="article-card" style="border:1px solid #ccc; padding:15px; margin-bottom:20px">
 
-    <img src="{{ asset('storage/' . $article->image) }}"
+    {{-- Image --}}
+    <img src="{{  $article->image }}"
          alt="Image de l'article"
          style="width:200px; height:auto;">
 
@@ -28,6 +29,7 @@
         @endif
     </p>
 
+    {{-- Lien --}}
     <a href="{{ route('articles.show', $article) }}">
         Lire l’article →
     </a>
