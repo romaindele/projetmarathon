@@ -145,27 +145,52 @@ class UserController extends Controller
         $users = User::whereHas('mesArticles', function ($query) use ($request) {
             $query->where('en_ligne', true);
 
-            // Filtre par conclusion
+            // Filtre conclusion
             if ($request->filled('conclusion_id')) {
                 $query->where('conclusion_id', $request->conclusion_id);
+            }
+
+            // Filtre accessibilité
+            if ($request->filled('accessibilite_id')) {
+                $query->where('accessibilite_id', $request->accessibilite_id);
+            }
+
+            // Filtre rythme
+            if ($request->filled('rythme_id')) {
+                $query->where('rythme_id', $request->rythme_id);
             }
         })
             // Filtre par nom
             ->when($request->filled('search'), function ($query) use ($request) {
-                $query->where('name', 'like', '%' . $request->search . '%');
+                $query->where('name', 'like', '%' . $request->search);
             })
             ->withCount(['mesArticles as mes_articles_count' => function ($query) use ($request) {
                 $query->where('en_ligne', true);
+
                 if ($request->filled('conclusion_id')) {
                     $query->where('conclusion_id', $request->conclusion_id);
+                }
+                if ($request->filled('accessibilite_id')) {
+                    $query->where('accessibilite_id', $request->accessibilite_id);
+                }
+                if ($request->filled('rythme_id')) {
+                    $query->where('rythme_id', $request->rythme_id);
                 }
             }])
             ->get();
 
-        // Pour le select dans le formulaire
+        // Pour les selects
         $conclusions = Conclusion::all();
+        $accessibilites = Accessibilite::all();
+        $rythmes = Rythme::all();
 
-        return view('users.index', compact('users', 'conclusions'));
+        return view('users.index', compact(
+            'users',
+            'conclusions',
+            'accessibilites',
+            'rythmes'
+        ));
+
     }
 
 }

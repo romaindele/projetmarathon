@@ -37,12 +37,11 @@ class ArticleController extends Controller
     {
         $this->authorize('viewAny', Article::class);
 
-        // Récupère la requête filtrée
         $query = $this->getFilteredArticles();
 
-        // Appliquer les filtres si présents
+        // Applique les filtres uniquement ici
         if ($request->filled('search')) {
-            $query->where('titre', 'like', '%' . $request->search . '%');
+            $query->where('titre', 'like', '%' . $request->search);
         }
         if ($request->filled('conclusion_id')) {
             $query->where('conclusion_id', $request->conclusion_id);
@@ -61,8 +60,8 @@ class ArticleController extends Controller
         $accessibilites = Accessibilite::all();
         $rythmes = Rythme::all();
 
-        // Retourner la vue avec toutes les variables
         return view('articles.index', compact('articles', 'conclusions', 'accessibilites', 'rythmes'));
+
     }
 
 
