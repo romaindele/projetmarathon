@@ -7,5 +7,5 @@
         <input type="password" name="password_confirmation" required placeholder="Password"/><br/>
         <input class="btn" type="submit"/><br/>
     </form>
-    <a class="b">Déjà un compte ? <a class="b" href="{{ route('login') }}"> &nbsp; Connectez-vous</a></a>
+    <a class="j-txt">Déjà un compte ? <a class="j-txt" href="{{ route('login') }}"> &nbsp; Connectez-vous</a></a>
 </x-layout.app>
