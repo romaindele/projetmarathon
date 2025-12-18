@@ -9,7 +9,7 @@
     </div>
 
     @if(Auth::check() && Auth::id() !== $user->id)
-    <x-follow-button :user="$user" />
+        <x-follow-button :user="$user" />
     @endif
 
     <hr>

@@ -214,19 +214,29 @@ class ArticleController extends Controller
     {
         $user = auth()->user();
 
-        if ($request->nature === 'remove') {
-            $user->likes()->detach($article->id);
-            return back();
-        }
+        if (!$user) return back();
 
         $nature = $request->nature === 'like' ? 1 : 0;
 
-        $user->likes()->syncWithoutDetaching([
-            $article->id => ['nature' => $nature]
-        ]);
+        $existing = $user->likes()->where('article_id', $article->id)->first();
+
+        if ($existing) {
+            // Si l'utilisateur a déjà voté
+            if ($existing->pivot->nature == $nature) {
+                // Même nature → retirer le vote
+                $user->likes()->detach($article->id);
+            } else {
+                // Nature différente → mettre à jour
+                $user->likes()->updateExistingPivot($article->id, ['nature' => $nature]);
+            }
+        } else {
+            // Pas encore voté → créer le pivot
+            $user->likes()->attach($article->id, ['nature' => $nature]);
+        }
 
         return back();
     }
+
 
     public function comment(Request $request, Article $article)
     {
