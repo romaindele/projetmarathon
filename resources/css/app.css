@@ -21,6 +21,10 @@ a {
     color: cadetblue;
 }
 
+.pers-rose{
+    color: #ff66c4;
+}
+
 .j-txt{
     color: #FFD600;
 }
@@ -65,6 +69,7 @@ header {
 header img{
     width: 90px;
     pointer-events: none;
+    margin-left: 3rem;
 }
 
 header .txt{
@@ -72,11 +77,6 @@ header .txt{
     height: fit-content;
     rotate: -10deg;
     margin-top: -2.5rem;
-}
-
-header .user{
-    width: 50px;
-    height: fit-content;    
 }
 
 /*************** Nav *************/
@@ -91,6 +91,8 @@ nav {
     background-color: #ff66c4;
     box-shadow: 0 10px 10px cadetblue;
     padding: 1rem;
+    padding-right: 5rem;
+    padding-left: 5rem;
 }
 
 .video-bg {  
@@ -487,6 +489,14 @@ input:focus {
 .follow{
     background-color: #f873c5;
 }
+
+/*************** Profil *************/
+
+.avatar{
+    width: 20%;
+    margin: 1rem;
+}
+
 
 /*************** Footer *************/
 footer {
