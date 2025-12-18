@@ -11,7 +11,7 @@
 
         @endif
 
-        <div class="visualizer">
+        <div class="visualizer" id="visualizer">
             <span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span>
             <span style="--i:6"></span><span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span>
             <span style="--i:11"></span><span style="--i:12"></span><span style="--i:13"></span><span style="--i:14"></span><span style="--i:15"></span>
@@ -41,6 +41,9 @@
 
     </banner>
 
+    <div class="art">
+
+    <div class="gch">
         <div class="article-solo">
         <h1>{{ $article->titre }}</h1>
         <p>
@@ -58,6 +61,18 @@
         {{-- Résumé --}}
         <h3>Résumé</h3>
         <p>{{ $article->resume }}</p>
+
+            <p>
+                Auteur : <strong>{{ $article->editeur->name ?? 'Anonyme' }}</strong> <br>
+                Date : {{ $article->created_at->format('d/m/Y') }} <br>
+                👁 {{ $article->nb_vues }} vues
+                {{-- Badge pour tes brouillons si tu es connecté --}}
+                @auth
+                    @if($article->user_id === Auth::id() && !$article->en_ligne)
+                        <span>[Brouillon]</span>
+                    @endif
+                @endauth
+            </p>
 
         {{-- Caractéristiques --}}
         <h3>Caractéristiques</h3>
@@ -107,10 +122,12 @@
         <p>👁 {{ $article->nb_vues }} vues</p>
 
         {{-- Réactions --}}
+        
         <h3>Réactions</h3>
-        <p>👍 {{ $article->likesCount() }} likes</p>
-        <p>👎 {{ $article->dislikesCount() }} dislikes</p>
-
+        <div class="reaction">
+        <p><img src="{{ Vite::asset('resources/images/Like.png') }}" width="20"> {{ $article->likesCount() }} likes</p>
+        <p><img src="{{ Vite::asset('resources/images/Dislike.png') }}" width="20"> {{ $article->dislikesCount() }} dislikes</p>
+        </div>
         {{-- Like / Dislike utilisateur --}}
         @auth
             <form method="POST" action="{{ route('articles.like', $article->id) }}" style="display:inline">
@@ -130,6 +147,24 @@
             </form>
         @endauth
 
+
+
+            @can('update', $article)
+                <form action="{{ route('articles.edit', $article) }}" method="GET" style="display:inline">
+                    <button type="submit">
+                        Modifier
+                    </button>
+                </form>
+            @endcan
+
+            @can('delete', $article)
+                <form action="{{ route('articles.destroy', $article) }}" method="POST" style="display:inline">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit">Supprimer</button>
+                </form>
+            @endcan
+
         </div>
 
         {{-- Formulaire de commentaire --}}
@@ -141,9 +176,11 @@
                 <button type="submit">Commenter</button>
             </form>
         @else
-            <p>Vous devez être connecté pour commenter.</p>
+            <p class="com">Vous devez être connecté pour commenter.</p>
         @endauth
+        </div>
 
+        <div class="avis-block">
         <h3>Avis :</h3>
         @forelse($avis as $commentaire)
             <div class="avis" style="margin-bottom:1rem; padding:0.5rem; border-bottom:1px solid #ccc;">
@@ -154,16 +191,11 @@
         @empty
             <p>Aucun avis pour le moment.</p>
         @endforelse
+        </div>
 
-        <button type="button" data-bs-toggle="modal" data-bs-target="#deleteModal">
-            Supprimer l'article
-        </button>
+        </div>
 
-        <form action="{{ route('articles.edit', $article->id) }}" method="GET" style="display:inline">
-            <button type="submit">
-                Modifier l'article
-            </button>
-        </form>
+        {{-- Boutons de gestion --}}
 
         {{-- Articles similaires --}}
         <h3>Articles similaires</h3>
@@ -173,7 +205,7 @@
         @empty
             <p>Aucun article similaire.</p>
         @endforelse
-</ul>
+    </ul>
 
     </article>
 
