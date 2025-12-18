@@ -16,9 +16,13 @@ class Article extends Model
         return $this->hasMany(Avis::class);
     }
 
-    public function likes() {
-        return $this->belongsToMany(User::class, 'likes')->withPivot("nature");
+    public function likes()
+    {
+        return $this->belongsToMany(User::class, 'likes')
+            ->withPivot('nature');
     }
+
+
 
     public function accessibilite() {
         return $this->belongsTo(Accessibilite::class);
@@ -29,15 +33,38 @@ class Article extends Model
         return $this->belongsTo(Conclusion::class);
     }
 
-    public function rythme() {
-        return $this->belongsTo(Rythme::class);
+    public function rythme()
+    {
+        return $this->belongsTo(Rythme::class, 'rythme_id');
     }
 
-    public function show(Article $article)
+
+    public function usersLikes()
     {
-        $article->load(['rythme', 'accessibilite', 'conclusion', 'editeur']);
-        return view('articles.show', compact('article'));
+        return $this->belongsToMany(User::class, 'likes')->withPivot('nature');
     }
+
+// Retourne le nombre de likes
+    public function likesCount()
+    {
+        return $this->usersLikes->where('pivot.nature', 'like')->count();
+    }
+
+// Retourne le nombre de dislikes
+    public function dislikesCount()
+    {
+        return $this->usersLikes->where('pivot.nature', 'dislike')->count();
+    }
+
+
+
+
+    public function likedByUsers()
+    {
+        return $this->belongsToMany(User::class, 'likes')
+            ->withPivot('nature');
+    }
+
 
 
 }

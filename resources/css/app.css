@@ -3,6 +3,7 @@ html {
     min-height: 100%;
     background-color:cadetblue;
 }
+
 body {
     /* Margin bottom by footer height */
     background-color: #1f1636;
@@ -10,13 +11,31 @@ body {
 }
 
 a {
-    color: #7ee4e8;
     text-decoration: none;
+    color: #1f1636;
 }
 
-h1{
+.b{
+    color: cadetblue;
+}
+
+.j{
+    background-color: #efc922;
+    padding: 0.5rem;
+    border-radius: 10px;
+    position: absolute;
+    bottom: 0;
+    right: 0;
+}
+
+h1, h3{
     color: #7ee4e8;
 }
+
+h3{
+    margin-bottom: 2rem;
+}
+
 main {
     min-height: 80vh;
     display: flex;
@@ -26,6 +45,52 @@ main {
 
 /*************** Header *************/
 
+header {
+    background-color: #ff66c4;
+    border-bottom: 2px solid #1f1636;
+    padding: 1rem;
+    padding-bottom: 0;
+    padding-top: 0;
+}
+
+header div{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header img{
+    width: 100px;
+    height: fit-content;
+}
+
+header .txt{
+    width: 300px;
+    height: fit-content;
+    rotate: -10deg;
+}
+
+header .user{
+    width: 70px;
+    height: fit-content;    
+}
+
+/*************** Nav *************/
+
+nav a {
+    color: #1f1636;
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ff66c4;
+    box-shadow: 0 10px 10px cadetblue;
+    padding: 1rem;
+    margin-bottom: 2rem;
+}
+
+
 /***************Article *************/
 
 .recommendation{
@@ -33,28 +98,238 @@ main {
     flex-direction: column;
 }
 
+.plusarticle{
+    position: relative;
+    padding: 1rem;
+    margin-bottom: 2rem;
+}
+
+.articles-section {
+    display: flex;
+    flex-direction: column; /* ⬅️ clé du problème */
+    width: 100%;
+    justify-content: center;    
+}
+
+/* Titre */
+.articles-section h1 {
+    margin-bottom: 2rem;
+    margin-left: 2rem;
+}
+
+
+
 .article-list{
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.article-wrapper {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
     gap: 20px;
-    padding: 20px;
+    margin-left: 1rem;
+    margin-right: 1rem;
+    scrollbar-width: none;
+    padding-bottom: 2rem;
+}
+
+.article-wrapper::-webkit-scrollbar {
+    display: none;
+}
+
+.article-wrapper .article-card {
+    width: 300px;
+}
+
+.articles-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 3 cards visibles par swipe */
+.article-wrapper > * {
+    scroll-snap-align: start;
+    flex: 0 0 calc(100% / 3);
 }
 
 .article-card{
     background-color: #ff66c4;
     border-radius: 20px;
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    box-shadow: 0 10px 20px cadetblue;
     display: flex;
     flex-direction: column;
     gap: 20px;
     align-items: center;
+    width: 300px;
+    position: relative;
+}
+
+.article-card img{
+    border-radius: 50%;
 }
 
 .article-card:hover{
     transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    box-shadow: 0 10px 20px cadetblue;
 }
 
+/************** Flèches de navigation **********/
+.articles-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.articles-arrows {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.arrow {
+    background: #FFD600;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 24px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+
+.arrow:hover {
+    transform: scale(1.1);
+}
+
+/*************** Article solo *************/
+
+.banner {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+    position: relative;
+}
+
+.article-solo{
+    background-color: #ff66c4;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px cadetblue;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    width: 60%;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+/*************** audio *************/
+
+
+/* VISUALIZER */
+.visualizer {
+  width: 100%;
+  height: 25%;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 0 20px;
+  position: absolute;
+  bottom: 0;
+  align-self: center;
+}
+
+/* BARRES */
+.visualizer span {
+  width: 20px;
+  height: 20%;
+  background: linear-gradient(to top, #ff66c4, #FFD600);
+  border-radius: 6px 6px 0 0;
+  animation: wave 1.8s ease-in-out infinite;
+}
+
+/* DÉCALAGES POUR L’EFFET */
+.visualizer span:nth-child(n) {
+  animation-delay: calc(var(--i) * 0.08s);
+}
+
+@keyframes wave {
+  0%, 100% {
+    height: 20%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+
+
+
+/*************** Formulaire *************/
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    background-color: #ff66c4;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 10px 20px cadetblue;
+    width: 300px;
+    border: none;
+    margin: 3rem;
+}
+
+input {
+    width: 100%;               /* prend toute la largeur disponible */
+    border: none;              /* supprime les bordures classiques */
+    border-bottom: 1px solid cadetblue; /* ligne en bas */
+    padding: 8px 0;            /* espace vertical à l'intérieur */
+    font-size: 16px;
+    outline: none;             /* supprime le contour au focus par défaut */
+    transition: border-color 0.3s;
+    background-color: #ff66c4;
+}
+
+::placeholder {
+    color: #1f1636; /* couleur du texte du placeholder */
+    opacity: 1; /* pour s'assurer que la couleur est appliquée */
+}
+
+input:focus {
+    border-bottom: 2px solid #1f1636; /* couleur accentuée au focus */
+}
+
+.remember{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.r{
+    width: 200%;
+}
+
+.btn{
+    background-color: #1f1636;
+    color: #ff66c4;
+    border: 1px solid cadetblue;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
 
 /*************** Footer *************/
 footer {

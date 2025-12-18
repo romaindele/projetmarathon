@@ -5,7 +5,7 @@
         <input type="email" name="email" required placeholder="Email"/><br/>
         <input type="password" name="password" required placeholder="Password"/><br/>
         <input type="password" name="password_confirmation" required placeholder="Password"/><br/>
-        <input type="submit"/><br/>
+        <input class="btn" type="submit"/><br/>
     </form>
-    Déjà un compte ? <a href="{{ route('login') }}">Connectez-vous</a>
+    <a class="b">Déjà un compte ? <a class="b" href="{{ route('login') }}"> &nbsp; Connectez-vous</a></a>
 </x-layout.app>

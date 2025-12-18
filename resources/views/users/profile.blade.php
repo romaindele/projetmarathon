@@ -1,12 +1,15 @@
 <x-layout.app>
-    <img src="{{ $user->avatar ? $user->avatar : Vite::asset('resources/images/no-profile-picture.png') }}"
+    <!-- Avatar et nom -->
+    <img src="{{ $user->avatar ?: Vite::asset('resources/images/no-profile-picture.png') }}"
          alt="Avatar" style="width:100px; border-radius:50%;">
-
-
     <h1>Profil de {{ $user->name }}</h1>
 
-    <a href="{{ route('profile.edit') }}">Modifier mon profil</a>
+    <!-- Bouton édition si c'est le profil de l'utilisateur connecté -->
+    @if(Auth::id() === $user->id)
+        <a href="{{ route('profile.edit') }}">Modifier mon profil</a>
+    @endif
 
+    <!-- Articles en cours de rédaction -->
     <h2>Articles en cours de rédaction</h2>
     @forelse($user->brouillons as $article)
         <x-article-card :article="$article" />
@@ -18,23 +21,33 @@
     @if($articles_likes->isEmpty())
         <p>Aucun article aimé</p>
     @else
+        <ul>
+            @foreach($articles_likes as $article)
+                <li>
+                    <a href="{{ route('articles.show', $article->id) }}">{{ $article->titre }}</a>
 
-        <p>
-            {{ $user->likedArticles->count() }}
-        </p>
-
-
+                </li>
+            @endforeach
+        </ul>
     @endif
 
+
+    <!-- Abonnements -->
     <h2>Abonnements</h2>
     <ul>
         @forelse($user->suivis as $suivi)
-            <li>{{ $suivi->name }}</li>
+            <li>
+                <a href="{{ route('users.show', $suivi) }}">
+                    {{ $suivi->name }}
+                </a>
+            </li>
         @empty
             <li>Vous ne suivez personne.</li>
         @endforelse
     </ul>
 
+
+    <!-- Abonnés -->
     <h2>Abonnés</h2>
     <ul>
         @forelse($user->suiveurs as $suiveur)
@@ -44,4 +57,3 @@
         @endforelse
     </ul>
 </x-layout.app>
-
