@@ -45,7 +45,10 @@
         <h1>{{ $article->titre }}</h1>
         <p>
             Écrit par <strong>{{ optional($article->editeur)->name ?? 'Auteur inconnu' }}</strong>
-            • {{ $article->created_at->format('d/m/Y') }}
+            • Publié le {{ $article->created_at->format('d/m/Y à H:i') }}
+            @if($article->updated_at->gt($article->created_at))
+                • Modifié le {{ $article->updated_at->format('d/m/Y à H:i') }}
+            @endif
         </p>
 
         <div>
