@@ -6,11 +6,15 @@ use App\Models\Accessibilite;
 use App\Models\Article;
 use App\Models\Conclusion;
 use App\Models\Rythme;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Foundation\Bus\DispatchesJobs;
+use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class ArticleController extends Controller
 {
+    use AuthorizesRequests, DispatchesJobs, ValidatesRequests;
     private function getFilteredArticles()
     {
         $query = Article::with(['editeur', 'rythme', 'accessibilite', 'conclusion']);
@@ -29,8 +33,11 @@ class ArticleController extends Controller
         return $query->orderBy('created_at', 'desc');
     }
 
-    public function index(Request $request)
+    public function index()
     {
+        $this->authorize('viewAny', Article::class);
+        $articles = $this->getFilteredArticles()->get();
+        return view('articles.index', compact('articles'));
         $query = $this->getFilteredArticles();
 
         // Applique les filtres uniquement ici
@@ -84,6 +91,7 @@ class ArticleController extends Controller
 
     public function show(Article $article)
     {
+        $this->authorize('view', $article);
         if (!$article->en_ligne && (!Auth::check() || Auth::id() !== $article->user_id)) {
             abort(403);
         }
@@ -108,6 +116,7 @@ class ArticleController extends Controller
 
     public function create()
     {
+        $this->authorize('create', Article::class);
         return view('articles.create', [
             'rythmes' => Rythme::all(),
             'accessibilites' => Accessibilite::all(),
@@ -117,6 +126,7 @@ class ArticleController extends Controller
 
     public function store(Request $request)
     {
+        $this->authorize('create', Article::class);
         $validated = $request->validate([
             'titre' => 'required|string|max:255',
             'resume' => 'required|string',
@@ -133,7 +143,10 @@ class ArticleController extends Controller
         $validated['media'] = $request->file('media')->store('audio', 'public');
 
         $validated['user_id'] = auth()->id();
-        $validated['en_ligne'] = 1;
+
+        //Si l'article est déja en ligne on le laisse sinon 0
+        $validated['en_ligne'] = $request->has('en_ligne') ? 1 : 0;
+
         $validated['nb_vues'] = 0;
 
         Article::create($validated);
@@ -145,7 +158,7 @@ class ArticleController extends Controller
      */
     public function edit(Article $article)
     {
-
+        $this->authorize('update', $article);
 
         return view('articles.edit', [
             'article' => $article,
@@ -163,6 +176,8 @@ class ArticleController extends Controller
         //if ($article->user_id !== Auth::id()) {
           //  abort(403);
         //}
+
+        $this->authorize('update', $article);
 
         $validated = $request->validate([
             'titre' => 'required|string|max:255',
@@ -184,6 +199,8 @@ class ArticleController extends Controller
         if ($request->hasFile('audio')) {
             $validated['audio'] = $request->file('audio')->store('audios', 'public');
         }
+
+        $validated['en_ligne'] = $request->has('en_ligne') ? 1 : 0;
 
         $article->update($validated);
 
@@ -231,6 +248,8 @@ class ArticleController extends Controller
         //if ($article->user_id !== auth()->id()) {
             //abort(403);
         //}
+
+        $this->authorize('delete', $article);
 
         // Supprimer les fichiers associés si besoin
         if ($article->photo) {

@@ -59,6 +59,18 @@
         <h3>Résumé</h3>
         <p>{{ $article->resume }}</p>
 
+            <p>
+                Auteur : <strong>{{ $article->editeur->name ?? 'Anonyme' }}</strong> <br>
+                Date : {{ $article->created_at->format('d/m/Y') }} <br>
+                👁 {{ $article->nb_vues }} vues
+                {{-- Badge pour tes brouillons si tu es connecté --}}
+                @auth
+                    @if($article->user_id === Auth::id() && !$article->en_ligne)
+                        <span>[Brouillon]</span>
+                    @endif
+                @endauth
+            </p>
+
         {{-- Caractéristiques --}}
         <h3>Caractéristiques</h3>
         <div class="caracteristiques">
@@ -130,6 +142,24 @@
             </form>
         @endauth
 
+
+
+            @can('update', $article)
+                <form action="{{ route('articles.edit', $article) }}" method="GET" style="display:inline">
+                    <button type="submit">
+                        Modifier
+                    </button>
+                </form>
+            @endcan
+
+            @can('delete', $article)
+                <form action="{{ route('articles.destroy', $article) }}" method="POST" style="display:inline">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit">Supprimer</button>
+                </form>
+            @endcan
+
         </div>
 
         {{-- Formulaire de commentaire --}}
@@ -155,16 +185,6 @@
             <p>Aucun avis pour le moment.</p>
         @endforelse
 
-        <button type="button" data-bs-toggle="modal" data-bs-target="#deleteModal">
-            Supprimer l'article
-        </button>
-
-        <form action="{{ route('articles.edit', $article->id) }}" method="GET" style="display:inline">
-            <button type="submit">
-                Modifier l'article
-            </button>
-        </form>
-
         {{-- Articles similaires --}}
         <h3>Articles similaires</h3>
         <ul class="article-list">
@@ -173,7 +193,7 @@
         @empty
             <p>Aucun article similaire.</p>
         @endforelse
-</ul>
+    </ul>
 
     </article>
 
