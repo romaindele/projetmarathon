@@ -40,7 +40,7 @@
     @else
         <ul class="pers">
             @foreach($articles_likes as $article)
-                <li>
+                <li class="j-txt">
                     <a href="{{ route('articles.show', $article->id) }}">
                         {{ $article->titre }}
                     </a>
