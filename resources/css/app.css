@@ -7,7 +7,7 @@ html {
 body {
     /* Margin bottom by footer height */
     background-image: url('../images/Background.svg');
-    font-family: "poppins";
+    font-family: "poppins",sans-serif;
     background-repeat: no-repeat;
     background-size: cover;
 }
