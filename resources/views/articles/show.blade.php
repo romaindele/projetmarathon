@@ -86,24 +86,23 @@
 
         {{-- Like / Dislike utilisateur --}}
         @auth
-            @php
-                $userVote = $article->likes->firstWhere('id', auth()->id());
-            @endphp
-
             <form method="POST" action="{{ route('articles.like', $article->id) }}" style="display:inline">
                 @csrf
-                <button type="submit" name="nature" value="{{ optional($userVote)?->pivot?->nature === 1 ? 'remove' : 'like' }}">
+                <button type="submit" name="nature"
+                        value="{{ optional($userVote)?->pivot?->nature === 1 ? 'remove' : 'like' }}">
                     {{ optional($userVote)?->pivot?->nature === 1 ? 'Je n’aime plus' : 'J’aime' }}
                 </button>
             </form>
 
             <form method="POST" action="{{ route('articles.like', $article->id) }}" style="display:inline">
                 @csrf
-                <button type="submit" name="nature" value="{{ optional($userVote)?->pivot?->nature === 0 ? 'remove' : 'dislike' }}">
+                <button type="submit" name="nature"
+                        value="{{ optional($userVote)?->pivot?->nature === 0 ? 'remove' : 'dislike' }}">
                     {{ optional($userVote)?->pivot?->nature === 0 ? 'Je retire mon dislike' : 'Je n’aime pas' }}
                 </button>
             </form>
         @endauth
+
 
         {{-- Formulaire de commentaire --}}
         <h3>Ajouter un commentaire</h3>
