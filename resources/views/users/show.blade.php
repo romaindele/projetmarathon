@@ -1,21 +1,23 @@
 <x-layout.app>
-    <img src="{{ $user->avatar }}"
+    <div class="person">
+        <img src="{{ $user->avatar }}"
          alt="Avatar" style="width:100px; border-radius:50%;">
 
     <h1>Profil de {{ $user->name }}</h1>
 
-    <p>Followers : {{ $suiveurs_count }}</p>
-    <p>Abonnements : {{ $suivis_count }}</p>
+    <div class="suivi">
+    <p class="pers">Followers : {{ $suiveurs_count }} &nbsp; Abonnements : {{ $suivis_count }}</p> 
+    </div>
 
-    <x-follow-button :user="$user" />
+    <x-follow-button class="follow" :user="$user" />
 
     <hr>
 
-    <h2>Articles aimés</h2>
+    <h2 class="pers">Articles aimés</h2>
     @if($articles_likes->isEmpty())
-        <p>Aucun article aimé</p>
+        <p class="pers">Aucun article aimé</p>
     @else
-        <ul>
+        <ul class="pers">
             @foreach($articles_likes as $article)
                 <li>
                     <a href="{{ route('articles.show', $article->id) }}">
@@ -28,7 +30,8 @@
 
     <hr>
 
-    <h2>Rythme préféré</h2>
-    <p>{{ $rythmePref ?? 'Aucun rythme préféré' }}</p>
+    <h2 class="pers">Rythme préféré</h2>
+    <p class="pers">{{ $rythmePref ?? 'Aucun rythme préféré' }}</p>
+</div>
 </div>
 </x-layout.app>

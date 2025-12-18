@@ -385,6 +385,22 @@ input:focus {
     display: flex;
     flex-direction: column;
     align-items: center;
+    color: cadetblue;
+    margin-bottom: 3rem;
+    margin-top: 2rem;
+}
+
+.pers{
+    color: #FFD600;
+}
+
+.suivi{
+    display: flex;
+    flex-direction: row;
+}
+
+.follow{
+    background-color: #f873c5;
 }
 
 /*************** Footer *************/
