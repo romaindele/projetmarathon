@@ -13,9 +13,10 @@
         {{-- Audio --}}
         @if($article->media)
             <audio controls style="width:100%">
-                <source src="{{ asset('storage/' . $article->media) }}" type="audio/mpeg">
+                <source src="{{ file_exists(public_path('storage/' . $article->media)) ? asset('storage/' . $article->media) : asset($article->media) }}" type="audio/mpeg">
                 Votre navigateur ne supporte pas l’audio.
             </audio>
+
         @endif
 
         <h1>{{ $article->titre }}</h1>
