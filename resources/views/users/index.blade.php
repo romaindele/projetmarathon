@@ -1,7 +1,10 @@
 <x-layout.app title="Auteurs">
 
-    <h1>Auteurs</h1>
+<section class="auteurs">
+    <h1>Rechercher un auteur</h1>
 
+
+    <div id="recherche-auteur">
     {{-- Formulaire de filtres --}}
     <form method="GET" action="{{ route('users.index') }}" style="margin-bottom:1.5rem; display:flex; gap:1rem; flex-wrap:wrap;">
 
@@ -45,7 +48,11 @@
 
         <button type="submit">Filtrer</button>
     </form>
+    </div>
 
+    <h1> Tous les auteurs</h1>
+
+    <div id="liste-auteurs">
     {{-- Liste des auteurs --}}
     <ul>
         @forelse($users as $user)
@@ -62,5 +69,6 @@
             <li>Aucun auteur trouvé.</li>
         @endforelse
     </ul>
-
+    </div>
+</section>
 </x-layout.app>
