@@ -6,6 +6,7 @@
     @else
         <a href="{{ route('login') }}" >Créer un article</a>
     @endauth
+    <a href="{{route ('users.index')}}">Auteurs</a>
 
     @auth
 

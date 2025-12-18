@@ -1,38 +1,34 @@
-<x-layout.app :title="'Liste des articles'">
-    <section class="articles-section">
-        <h1>Liste des articles</h1>
+<x-layout.app title="Auteurs">
 
-        <div class="articles-container">
+    <h1>🎼 Auteurs d’articles</h1>
 
-        <button class="arrow left" id="prev">&#10094;</button>
-        <div class="article-wrapper">
-            @forelse($articles as $article)
-                <x-article-card :article="$article" />
-            @empty
-                <p>Aucun article disponible.</p>
-            @endforelse
-        </div>
-        <button class="arrow right" id="next">&#10095;</button>
+    {{-- Filtres --}}
+    <form method="GET" action="{{ route('users.index') }}" style="margin-bottom:1.5rem;">
+        <input
+                type="text"
+                name="search"
+                placeholder="Rechercher par nom"
+                value="{{ request('search') }}"
+        >
 
-        </div>
+        <select name="conclusion_id">
+            <option value="">Toutes les conclusions</option>
+            @foreach($conclusions as $conclusion)
+                <option value="{{ $conclusion->id }}"
+                        @selected(request('conclusion_id') == $conclusion->id)>
+                    {{ $conclusion->texte }}
+                </option>
+            @endforeach
+        </select>
 
+        <button type="submit">Filtrer</button>
+    </form>
 
-    </section>
-
-    <script>
-        const prevBtn = document.getElementById('prev');
-        const nextBtn = document.getElementById('next');
-        const wrapper = document.querySelector('.article-wrapper');
-
-        const scrollAmount = 300; // pixels à scroller à chaque clic
-
-        prevBtn.addEventListener('click', () => {
-            wrapper.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-        });
-
-        nextBtn.addEventListener('click', () => {
-            wrapper.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-        });
-    </script>
+    {{-- Liste des auteurs --}}
+    @forelse($users as $user)
+        <x-author-card :user="$user" />
+    @empty
+        <p>Aucun auteur trouvé.</p>
+    @endforelse
 
 </x-layout.app>
