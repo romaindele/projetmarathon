@@ -21,6 +21,10 @@ a {
     color: cadetblue;
 }
 
+.j-txt{
+    color: #FFD600;
+}
+
 .j{
     background-color: #efc922;
     padding: 0.5rem;
@@ -275,6 +279,12 @@ nav {
 .com{
     color: cadetblue;
 }
+
+.img-art{
+    width: 70%;
+    align-self: center;
+    border-radius: 10px;
+}
 /*************** audio *************/
 
 
@@ -378,6 +388,13 @@ input:focus {
     font-size: 16px;
     transition: background-color 0.3s;
 }
+
+.banner-art{
+    width: 100%;
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+}
+
 
 /*************** Personne *************/
 
