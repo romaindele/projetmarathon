@@ -28,10 +28,12 @@ Route::match(['post', 'put'], '/profile/edit', [UserController::class, 'updatePr
 
 // Users
 Route::get('/users/{user}', [UserController::class, 'show'])->name('users.show');
-Route::post('/users/{user}/follow', [FollowController::class, 'store'])->middleware('auth')->name('users.follow');
 Route::post('/users/{user}/suivre', [SuiviController::class, 'store'])->middleware('auth');
 Route::get('/users', [UserController::class, 'index'])->name('users.index');
-
+//test
+Route::post('/users/{user}/follow', [UserController::class, 'toggleFollow'])
+    ->name('users.follow')
+    ->middleware('auth');
 
 Route::middleware('auth')->group(function () {
     Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create');
@@ -41,7 +43,8 @@ Route::middleware('auth')->group(function () {
     Route::put('/articles/{article}', [ArticleController::class, 'update'])->name('articles.update');
     Route::delete('/articles/{article}', [ArticleController::class, 'destroy'])->name('articles.destroy');
 
-    Route::post('/articles/{article}/like', [ArticleController::class, 'like'])->name('articles.like');
+
+    Route::get('/articles/{article}/like/{nature}', [ArticleController::class, 'like'])->name('articles.like')->middleware('auth');
     Route::post('/articles/{article}/comment', [ArticleController::class, 'comment'])->name('articles.comment');
 });
 

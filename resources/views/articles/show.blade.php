@@ -16,7 +16,7 @@
             <span style="--i:33"></span><span style="--i:34"></span><span style="--i:35"></span><span style="--i:36"></span><span style="--i:37"></span>
             <span style="--i:38"></span><span style="--i:39"></span><span style="--i:40"></span><span style="--i:41"></span><span style="--i:42"></span>
             <span style="--i:43"></span><span style="--i:44"></span><span style="--i:45"></span><span style="--i:46"></span><span style="--i:47"></span>
-            <span style="--i:48"></span><span style="--i:49"></span><span style="--i:50"></span><span style="--i:51"></span><span style="--i:52"></span>   
+            <span style="--i:48"></span><span style="--i:49"></span><span style="--i:50"></span><span style="--i:51"></span><span style="--i:52"></span>
             <span style="--i:53"></span><span style="--i:54"></span><span style="--i:55"></span><span style="--i:56"></span><span style="--i:57"></span>
             <span style="--i:58"></span><span style="--i:59"></span><span style="--i:60"></span><span style="--i:61"></span><span style="--i:62"></span>
             <span style="--i:63"></span><span style="--i:64"></span><span style="--i:65"></span><span style="--i:66"></span><span style="--i:67"></span>
@@ -117,30 +117,23 @@
         <p>👁 {{ $article->nb_vues }} vues</p>
 
         {{-- Réactions --}}
-        
+
         <h3>Réactions</h3>
         <div class="reaction">
-        <p><img src="{{ Vite::asset('resources/images/Like.png') }}" width="20"> {{ $article->likesCount() }} likes</p>
-        <p><img src="{{ Vite::asset('resources/images/Dislike.png') }}" width="20"> {{ $article->dislikesCount() }} dislikes</p>
+            <p><img src="{{ Vite::asset('resources/images/Like.png') }}" width="20"> {{ $article->likes()->wherePivot('nature', 1)->count() }} likes</p>
+            <p><img src="{{ Vite::asset('resources/images/Dislike.png') }}" width="20"> {{ $article->likes()->wherePivot('nature', 0)->count() }} dislikes</p>
+
         </div>
         {{-- Like / Dislike utilisateur --}}
-        @auth
-            <form method="POST" action="{{ route('articles.like', $article->id) }}" style="display:inline">
-                @csrf
-                <button type="submit" name="nature"
-                        value="{{ optional($userVote)?->pivot?->nature === 1 ? 'remove' : 'like' }}">
+            @auth
+                <a href="{{ route('articles.like', ['article' => $article->id, 'nature' => 'like']) }}">
                     {{ optional($userVote)?->pivot?->nature === 1 ? 'Je n’aime plus' : 'J’aime' }}
-                </button>
-            </form>
+                </a>
 
-            <form method="POST" action="{{ route('articles.like', $article->id) }}" style="display:inline">
-                @csrf
-                <button type="submit" name="nature"
-                        value="{{ optional($userVote)?->pivot?->nature === 0 ? 'remove' : 'dislike' }}">
+                <a href="{{ route('articles.like', ['article' => $article->id, 'nature' => 'dislike']) }}">
                     {{ optional($userVote)?->pivot?->nature === 0 ? 'Je retire mon dislike' : 'Je n’aime pas' }}
-                </button>
-            </form>
-        @endauth
+                </a>
+            @endauth
 
 
 
