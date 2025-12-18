@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Conclusion;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -129,4 +130,38 @@ class UserController extends Controller
                 : false,
         ]);
     }
+
+    public function index(Request $request)
+    {
+        $users = User::whereHas('mesArticles', function ($query) use ($request) {
+            $query->where('en_ligne', true);
+
+            // Filtre par conclusion
+            if ($request->filled('conclusion_id')) {
+                $query->where('conclusion_id', $request->conclusion_id);
+            }
+        })
+
+            // Filtre par nom d'utilisateur
+            ->when($request->filled('search'), function ($query) use ($request) {
+                $query->where('name', 'like', '%' . $request->search . '%');
+            })
+
+            ->withCount(['mesArticles as articles_actifs_count' => function ($query) use ($request) {
+                $query->where('en_ligne', true);
+
+                if ($request->filled('conclusion_id')) {
+                    $query->where('conclusion_id', $request->conclusion_id);
+                }
+            }])
+
+            ->get();
+
+        // Pour le select
+        $conclusions = Conclusion::all();
+
+        return view('users.index', compact('users', 'conclusions'));
+    }
+
+
 }
