@@ -125,23 +125,15 @@
 
         </div>
         {{-- Like / Dislike utilisateur --}}
-        @auth
-            <form method="POST" action="{{ route('articles.like', $article->id) }}" style="display:inline">
-                @csrf
-                <button type="submit" name="nature"
-                        value="{{ optional($userVote)?->pivot?->nature === 1 ? 'remove' : 'like' }}">
+            @auth
+                <a href="{{ route('articles.like', ['article' => $article->id, 'nature' => 'like']) }}">
                     {{ optional($userVote)?->pivot?->nature === 1 ? 'Je n’aime plus' : 'J’aime' }}
-                </button>
-            </form>
+                </a>
 
-            <form method="POST" action="{{ route('articles.like', $article->id) }}" style="display:inline">
-                @csrf
-                <button type="submit" name="nature"
-                        value="{{ optional($userVote)?->pivot?->nature === 0 ? 'remove' : 'dislike' }}">
+                <a href="{{ route('articles.like', ['article' => $article->id, 'nature' => 'dislike']) }}">
                     {{ optional($userVote)?->pivot?->nature === 0 ? 'Je retire mon dislike' : 'Je n’aime pas' }}
-                </button>
-            </form>
-        @endauth
+                </a>
+            @endauth
 
 
 
