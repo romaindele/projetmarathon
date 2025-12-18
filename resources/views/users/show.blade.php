@@ -9,7 +9,9 @@
     <p class="pers">Followers : {{ $suiveurs_count }} &nbsp; Abonnements : {{ $suivis_count }}</p> 
     </div>
 
-    <x-follow-button class="follow" :user="$user" />
+    @if(Auth::check() && Auth::id() !== $user->id)
+    <x-follow-button :user="$user" />
+    @endif
 
     <hr>
 
