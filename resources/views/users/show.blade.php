@@ -1,5 +1,5 @@
 <x-layout.app>
-    <img src="{{ $user->avatar ? $user->avatar : Vite::asset('resources/images/no-profile-picture.png') }}"
+    <img src="{{ $user->avatar }}"
          alt="Avatar" style="width:100px; border-radius:50%;">
 
     <h1>Profil de {{ $user->name }}</h1>
@@ -7,7 +7,9 @@
     <p>Followers : {{ $suiveurs_count }}</p>
     <p>Abonnements : {{ $suivis_count }}</p>
 
+    @if(Auth::check() && Auth::id() !== $user->id)
     <x-follow-button :user="$user" />
+    @endif
 
     <hr>
 
