@@ -1,5 +1,5 @@
 <x-layout.app>
-    <img src="{{ $user->avatar ? $user->avatar : Vite::asset('resources/images/no-profile-picture.png') }}"
+    <img src="{{ $user->avatar }}"
          alt="Avatar" style="width:100px; border-radius:50%;">
 
     <h1>Profil de {{ $user->name }}</h1>
@@ -7,18 +7,9 @@
     <p>Followers : {{ $suiveurs_count }}</p>
     <p>Abonnements : {{ $suivis_count }}</p>
 
-    @auth
-        @if(Auth::id() !== $user->id)
-            @if(!$est_suivi)
-                <form method="POST" action="{{ route('users.follow', $user->id) }}">
-                    @csrf
-                    <button type="submit">Suivre</button>
-                </form>
-            @else
-                <p>Vous suivez déjà cet utilisateur</p>
-            @endif
-        @endif
-    @endauth
+    @if(Auth::check() && Auth::id() !== $user->id)
+    <x-follow-button :user="$user" />
+    @endif
 
     <hr>
 
@@ -28,7 +19,11 @@
     @else
         <ul>
             @foreach($articles_likes as $article)
-                <li><a href="{{ route('articles.show', $article->id) }}">{{ $article->titre }}</a></li>
+                <li>
+                    <a href="{{ route('articles.show', $article->id) }}">
+                        {{ $article->titre }}
+                    </a>
+                </li>
             @endforeach
         </ul>
     @endif
@@ -36,12 +31,5 @@
     <hr>
 
     <h2>Rythme préféré</h2>
-    @if($rythmePref)
-        <p>{{ $rythmePref }}</p>
-    @else
-        <p>Aucun rythme préféré</p>
-    @endif
-
-
-
+    <p>{{ $rythmePref ?? 'Aucun rythme préféré' }}</p>
 </x-layout.app>

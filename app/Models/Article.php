@@ -16,9 +16,13 @@ class Article extends Model
         return $this->hasMany(Avis::class);
     }
 
-    public function likes() {
-        return $this->belongsToMany(User::class, 'likes')->withPivot("nature");
+    public function likes()
+    {
+        return $this->belongsToMany(User::class, 'likes')
+            ->withPivot('nature');
     }
+
+
 
     public function accessibilite() {
         return $this->belongsTo(Accessibilite::class);
@@ -51,11 +55,15 @@ class Article extends Model
     {
         return $this->usersLikes->where('pivot.nature', 'dislike')->count();
     }
-    public function ambiance() {
-        return $this->belongsTo(Ambiance::class); // si tu as un modèle Ambiance
+
+
+
+
+    public function likedByUsers()
+    {
+        return $this->belongsToMany(User::class, 'likes')
+            ->withPivot('nature');
     }
-
-
 
 
 
