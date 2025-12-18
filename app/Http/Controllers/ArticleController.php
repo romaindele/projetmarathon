@@ -29,11 +29,34 @@ class ArticleController extends Controller
         return $query->orderBy('created_at', 'desc');
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $articles = $this->getFilteredArticles()->get();
-        return view('articles.index', compact('articles'));
+        $query = $this->getFilteredArticles();
+
+        // Applique les filtres uniquement ici
+        if ($request->filled('search')) {
+            $query->where('titre', 'like', '%' . $request->search);
+        }
+        if ($request->filled('conclusion_id')) {
+            $query->where('conclusion_id', $request->conclusion_id);
+        }
+        if ($request->filled('accessibilite_id')) {
+            $query->where('accessibilite_id', $request->accessibilite_id);
+        }
+        if ($request->filled('rythme_id')) {
+            $query->where('rythme_id', $request->rythme_id);
+        }
+
+        $articles = $query->get();
+
+        // Pour les listes déroulantes
+        $conclusions = Conclusion::all();
+        $accessibilites = Accessibilite::all();
+        $rythmes = Rythme::all();
+
+        return view('articles.index', compact('articles', 'conclusions', 'accessibilites', 'rythmes'));
     }
+
 
     public function byRythme($rythmeId)
     {
