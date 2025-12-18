@@ -476,6 +476,9 @@ input:focus {
     margin-bottom: 3rem;
     margin-top: 2rem;
 }
+.person img {
+    width: 25%;
+}
 
 .pers{
     color: #FFD600;
