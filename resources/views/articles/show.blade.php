@@ -2,14 +2,8 @@
     <article class="container">
 
     <div class="banner" >
-        {{-- Image principale --}}
-        @if($article->image)
-            <img src="{{ file_exists(public_path('storage/' . $article->image))
-        ? asset('storage/' . $article->image)
-        : asset($article->image) }}"
-                    alt="Image de {{ $article->titre }}">
 
-        @endif
+        <img class="banner-art" src="{{asset('storage/images/Banner-accueil.jpg')}}">
 
         <div class="visualizer" id="visualizer">
             <span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span>
@@ -118,6 +112,7 @@
             </p>
         @endif
 
+
         {{-- Vues --}}
         <p>👁 {{ $article->nb_vues }} vues</p>
 
@@ -150,6 +145,7 @@
 
 
 
+
             @can('update', $article)
                 <form action="{{ route('articles.edit', $article) }}" method="GET" style="display:inline">
                     <button type="submit">
@@ -179,9 +175,20 @@
         @else
             <p class="com">Vous devez être connecté pour commenter.</p>
         @endauth
+
         </div>
 
         <div class="avis-block">
+
+        {{-- Image principale --}}
+        @if($article->image)
+            <img class="img-art" src="{{ file_exists(public_path('storage/' . $article->image))
+        ? asset('storage/' . $article->image)
+        : asset($article->image) }}"
+                    alt="Image de {{ $article->titre }}">
+
+        @endif
+        
         <h3>Avis :</h3>
         @forelse($avis as $commentaire)
             <div class="avis" style="margin-bottom:1rem; padding:0.5rem; border-bottom:1px solid #ccc;">
