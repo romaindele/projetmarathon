@@ -25,7 +25,7 @@ class ArticlePolicy
             return true;
         }
 
-        return false;
+        return true;
     }
 
     /**
