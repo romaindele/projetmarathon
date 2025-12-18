@@ -74,7 +74,11 @@ class ArticleController extends Controller
             ->limit(3)
             ->get();
 
-        return view('articles.show', compact('article', 'avis', 'articlesSimilaires'));
+        $userVote = auth()->check()
+            ? $article->likes()->where('user_id', auth()->id())->first()
+            : null;
+
+        return view('articles.show', compact('article', 'avis', 'articlesSimilaires','userVote'));
     }
 
 

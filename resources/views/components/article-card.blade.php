@@ -3,9 +3,13 @@
     <div>
         {{-- Image de l'article avec chemin storage --}}
         @if($article->image)
-            <img src="{{ asset('storage/' . $article->image) }}"
-                 alt="Image de {{ $article->titre }}"
-                 style="width:200px; height:auto; border-radius: 4px;">
+            <img src="{{ file_exists(public_path('storage/' . $article->image))
+        ? asset('storage/' . $article->image)
+        : asset($article->image) }}"
+                    alt="Image de {{ $article->titre }}"
+                    style="width:200px; height:auto; border-radius:4px;"
+            >
+
         @else
             <div style="width:200px; height:120px; background:#eee; display:flex; align-items:center; justify-content:center;">
                 Pas d'image

@@ -4,10 +4,13 @@
     <div class="banner" >
         {{-- Image principale --}}
         @if($article->image)
-            <img src="{{ asset('storage/' . $article->image) }}"
-                 alt="Image de l'article">
+            <img src="{{ file_exists(public_path('storage/' . $article->image))
+        ? asset('storage/' . $article->image)
+        : asset($article->image) }}"
+                    alt="Image de {{ $article->titre }}">
+
         @endif
- 
+
         <div class="visualizer">
             <span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span>
             <span style="--i:6"></span><span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span>
@@ -24,9 +27,10 @@
         {{-- Audio --}}
         @if($article->media)
             <audio controls style="width:100%">
-                <source src="{{ asset('storage/' . $article->media) }}" type="audio/mpeg">
+                <source src="{{ file_exists(public_path('storage/' . $article->media)) ? asset('storage/' . $article->media) : asset($article->media) }}" type="audio/mpeg">
                 Votre navigateur ne supporte pas l’audio.
             </audio>
+
         @endif
 
     </banner>
@@ -100,20 +104,18 @@
 
         {{-- Like / Dislike utilisateur --}}
         @auth
-            @php
-                $userVote = $article->likes->firstWhere('id', auth()->id());
-            @endphp
-
             <form method="POST" action="{{ route('articles.like', $article->id) }}" style="display:inline">
                 @csrf
-                <button type="submit" name="nature" value="{{ optional($userVote)?->pivot?->nature === 1 ? 'remove' : 'like' }}">
+                <button type="submit" name="nature"
+                        value="{{ optional($userVote)?->pivot?->nature === 1 ? 'remove' : 'like' }}">
                     {{ optional($userVote)?->pivot?->nature === 1 ? 'Je n’aime plus' : 'J’aime' }}
                 </button>
             </form>
 
             <form method="POST" action="{{ route('articles.like', $article->id) }}" style="display:inline">
                 @csrf
-                <button type="submit" name="nature" value="{{ optional($userVote)?->pivot?->nature === 0 ? 'remove' : 'dislike' }}">
+                <button type="submit" name="nature"
+                        value="{{ optional($userVote)?->pivot?->nature === 0 ? 'remove' : 'dislike' }}">
                     {{ optional($userVote)?->pivot?->nature === 0 ? 'Je retire mon dislike' : 'Je n’aime pas' }}
                 </button>
             </form>
@@ -148,8 +150,11 @@
             Supprimer l'article
         </button>
 
-        <a href="{{ route('articles.edit', $article->id) }}" Modifier l'article>
-        <br>
+        <form action="{{ route('articles.edit', $article->id) }}" method="GET" style="display:inline">
+            <button type="submit">
+                Modifier l'article
+            </button>
+        </form>
 
         {{-- Articles similaires --}}
         <h3>Articles similaires</h3>
@@ -185,5 +190,5 @@
         </div>
     </div>
 
-    
+
 </x-layout.app>
