@@ -246,6 +246,7 @@ nav {
   padding: 0 20px;
   position: absolute;
   bottom: 0;
+  align-self: center;
 }
 
 /* BARRES */
