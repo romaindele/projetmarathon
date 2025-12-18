@@ -15,7 +15,7 @@
     @else
         <div class="article-list">
             @foreach($articles as $article)
-                <x-article-card :article="$article" />
+                    <x-article-card :article="$article" />
             @endforeach
         </div>
 
