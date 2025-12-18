@@ -21,7 +21,20 @@ class HomeController extends Controller
     }
     public function welcome()
     {
-        $articles = Article::inRandomOrder()->limit(3)->get();
+        $articlesFixes = Article::whereIn('titre', [
+            'Un style futuriste qui se fait vieux',
+            'Laissez la New Wave vous submerger'
+        ])->get();
+
+        $articleAleatoire = Article::whereNotIn('titre', [
+            'Un style futuriste qui se fait vieux',
+            'Laissez la New Wave vous submerger'
+        ])->inRandomOrder()->first();
+
+        $articles = $articlesFixes;
+        if ($articleAleatoire) {
+            $articles->push($articleAleatoire);
+        }
         return view('welcome', compact('articles'));
     }
 }
