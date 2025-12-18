@@ -110,7 +110,10 @@ class ArticleController extends Controller
         $validated['media'] = $request->file('media')->store('audio', 'public');
 
         $validated['user_id'] = auth()->id();
-        $validated['en_ligne'] = 1;
+
+        //Si l'article est déja en ligne on le laisse sinon 0
+        $validated['en_ligne'] = $request->has('en_ligne') ? 1 : 0;
+
         $validated['nb_vues'] = 0;
 
         Article::create($validated);
@@ -161,6 +164,8 @@ class ArticleController extends Controller
         if ($request->hasFile('audio')) {
             $validated['audio'] = $request->file('audio')->store('audios', 'public');
         }
+
+        $validated['en_ligne'] = $request->has('en_ligne') ? 1 : 0;
 
         $article->update($validated);
 
