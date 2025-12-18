@@ -1,4 +1,5 @@
 <x-layout.app>
+    <div class="person">
     <img src="{{ $user->avatar ? $user->avatar : Vite::asset('resources/images/no-profile-picture.png') }}"
          alt="Avatar" style="width:100px; border-radius:50%;">
 
@@ -30,4 +31,5 @@
 
     <h2>Rythme préféré</h2>
     <p>{{ $rythmePref ?? 'Aucun rythme préféré' }}</p>
+</div>
 </x-layout.app>
