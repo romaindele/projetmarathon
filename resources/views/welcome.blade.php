@@ -1,6 +1,12 @@
 
 <x-layout.app :title="'Nos recommandations'">
 
+ <div class="video-bg">
+    <video autoplay muted loop playsinline height="200" width="100%">
+        <source src="{{asset('/images/banner-accueil.mp4') }}" type="video/mp4">
+        <!-- fallback -->
+    </video>
+
 <div class="recommendations">
     <h1>Nos recommandations</h1>
 
