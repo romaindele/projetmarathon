@@ -7,7 +7,9 @@
     <p>Followers : {{ $suiveurs_count }}</p>
     <p>Abonnements : {{ $suivis_count }}</p>
 
+    @if(Auth::check() && Auth::id() !== $user->id)
     <x-follow-button :user="$user" />
+    @endif
 
     <hr>
 
