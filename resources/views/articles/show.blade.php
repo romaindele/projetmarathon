@@ -1,12 +1,25 @@
 <x-layout.app :title="$article->titre">
     <article class="container">
 
+    <div class="banner" >
         {{-- Image principale --}}
         @if($article->image)
             <img src="{{ asset('storage/' . $article->image) }}"
-                 alt="Image de l'article"
-                 style="max-width:100%; height:auto;">
+                 alt="Image de l'article">
         @endif
+ 
+        <div class="visualizer">
+            <span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span>
+            <span style="--i:6"></span><span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span>
+            <span style="--i:11"></span><span style="--i:12"></span><span style="--i:13"></span><span style="--i:14"></span><span style="--i:15"></span>
+            <span style="--i:16"></span><span style="--i:17"></span><span style="--i:18"></span><span style="--i:19"></span><span style="--i:20"></span>
+            <span style="--i:21"></span><span style="--i:22"></span><span style="--i:23"></span><span style="--i:24"></span><span style="--i:25"></span>
+            <span style="--i:26"></span><span style="--i:27"></span><span style="--i:28"></span><span style="--i:29"></span><span style="--i:30"></span>
+            <span style="--i:31"></span><span style="--i:32"></span>
+            <span style="--i:33"></span><span style="--i:34"></span><span style="--i:35"></span><span style="--i:36"></span><span style="--i:37"></span>
+            <span style="--i:38"></span><span style="--i:39"></span><span style="--i:40"></span><span style="--i:41"></span><span style="--i:42"></span>
+       </div>
+    </div>
 
         {{-- Audio --}}
         @if($article->media)
@@ -16,6 +29,9 @@
             </audio>
         @endif
 
+    </banner>
+
+        <div class="article-solo">
         <h1>{{ $article->titre }}</h1>
         <p>
             Écrit par <strong>{{ optional($article->editeur)->name ?? 'Auteur inconnu' }}</strong>
@@ -103,6 +119,8 @@
             </form>
         @endauth
 
+        </div>
+
         {{-- Formulaire de commentaire --}}
         <h3>Ajouter un commentaire</h3>
         @auth
@@ -134,12 +152,14 @@
         <br>
 
         {{-- Articles similaires --}}
-        <h3>📚 Articles similaires</h3>
+        <h3>Articles similaires</h3>
+        <ul class="article-list">
         @forelse($articlesSimilaires as $similaire)
             <x-article-card :article="$similaire"/>
         @empty
             <p>Aucun article similaire.</p>
         @endforelse
+</ul>
 
     </article>
 
@@ -165,4 +185,5 @@
         </div>
     </div>
 
+    
 </x-layout.app>
