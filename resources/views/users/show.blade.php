@@ -1,11 +1,6 @@
 <x-layout.app>
-<<<<<<< HEAD
     <div class="person">
-        <img src="{{ $user->avatar }}"
-=======
-    <img src="{{ asset($user->avatar) }}"
->>>>>>> origin/dev
-         alt="Avatar" style="width:100px; border-radius:50%;">
+        <img src="{{ $user->avatar }}">
 
     <h1>Profil de {{ $user->name }}</h1>
 
