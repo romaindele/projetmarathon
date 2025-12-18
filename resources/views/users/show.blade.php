@@ -1,6 +1,5 @@
 <x-layout.app>
-    <div class="person">
-    <img src="{{ $user->avatar ? $user->avatar : Vite::asset('resources/images/no-profile-picture.png') }}"
+    <img src="{{ $user->avatar }}"
          alt="Avatar" style="width:100px; border-radius:50%;">
 
     <h1>Profil de {{ $user->name }}</h1>
