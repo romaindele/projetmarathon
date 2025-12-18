@@ -5,7 +5,7 @@
         <div class="gap">
         @auth
 
-        <a href="{{ route('profile') }}"><img class="avatar" src="{{ Auth::user()->avatar }}"></a>
+        <a href="{{ route('profile') }}"><img class="avatar" src="{{asset (Auth::user()->avatar) }}"></a>
         <a href="{{ route('logout') }}"
            onclick="event.preventDefault(); document.getElementById('logout').submit();">
             Logout

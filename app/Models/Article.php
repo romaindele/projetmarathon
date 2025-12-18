@@ -16,14 +16,6 @@ class Article extends Model
         return $this->hasMany(Avis::class);
     }
 
-    public function likes()
-    {
-        return $this->belongsToMany(User::class, 'likes')
-            ->withPivot('nature');
-    }
-
-
-
     public function accessibilite() {
         return $this->belongsTo(Accessibilite::class);
     }
@@ -45,16 +37,23 @@ class Article extends Model
     }
 
 // Retourne le nombre de likes
-    public function likesCount()
+    public function likes()
     {
-        return $this->usersLikes->where('pivot.nature', 'like')->count();
+        return $this->belongsToMany(User::class, 'likes')
+            ->withPivot('nature');
+
     }
 
-// Retourne le nombre de dislikes
+    public function likesCount()
+    {
+        return $this->likes()->wherePivot('nature', 1)->count();
+    }
+
     public function dislikesCount()
     {
-        return $this->usersLikes->where('pivot.nature', 'dislike')->count();
+        return $this->likes()->wherePivot('nature', 0)->count();
     }
+
 
 
 
