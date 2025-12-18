@@ -193,4 +193,18 @@ class UserController extends Controller
 
     }
 
+    public function toggleFollow(User $user)
+    {
+        $authUser = auth()->user();
+
+        if ($authUser->suivis()->where('suivi_id', $user->id)->exists()) {
+            $authUser->suivis()->detach($user->id);
+        } else {
+            $authUser->suivis()->attach($user->id);
+        }
+
+        return response()->json(['ok' => true]);
+    }
+
+
 }

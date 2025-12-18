@@ -6,18 +6,17 @@ use Illuminate\Support\Facades\Auth;
 
 class FollowController extends Controller
 {
-public function store(User $user)
-{
-    $authUser = auth()->user();
+    public function store(User $user)
+    {
+        $authUser = auth()->user();
 
-    // Si l'utilisateur est déjà suivi, on se désabonne
-    if ($authUser->suivis()->where('suivi_id', $user->id)->exists()) {
-        $authUser->suivis()->detach($user->id);
-    } else {
-        // Sinon, on suit
+        if ($authUser->suivis()->where('suivi_id', $user->id)->exists()) {
+            $authUser->suivis()->detach($user->id);
+            return response()->json(['following' => false]);
+        }
+
         $authUser->suivis()->syncWithoutDetaching([$user->id]);
+        return response()->json(['following' => true]);
     }
 
-    return back();
-}
 }
