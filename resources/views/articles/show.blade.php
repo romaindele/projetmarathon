@@ -21,6 +21,12 @@
             <span style="--i:31"></span><span style="--i:32"></span>
             <span style="--i:33"></span><span style="--i:34"></span><span style="--i:35"></span><span style="--i:36"></span><span style="--i:37"></span>
             <span style="--i:38"></span><span style="--i:39"></span><span style="--i:40"></span><span style="--i:41"></span><span style="--i:42"></span>
+            <span style="--i:43"></span><span style="--i:44"></span><span style="--i:45"></span><span style="--i:46"></span><span style="--i:47"></span>
+            <span style="--i:48"></span><span style="--i:49"></span><span style="--i:50"></span><span style="--i:51"></span><span style="--i:52"></span>   
+            <span style="--i:53"></span><span style="--i:54"></span><span style="--i:55"></span><span style="--i:56"></span><span style="--i:57"></span>
+            <span style="--i:58"></span><span style="--i:59"></span><span style="--i:60"></span><span style="--i:61"></span><span style="--i:62"></span>
+            <span style="--i:63"></span><span style="--i:64"></span><span style="--i:65"></span><span style="--i:66"></span><span style="--i:67"></span>
+            <span style="--i:68"></span><span style="--i:69"></span><span style="--i:70"></span><span style="--i:71"></span><span style="--i:72"></span>
        </div>
     </div>
 
@@ -39,7 +45,10 @@
         <h1>{{ $article->titre }}</h1>
         <p>
             Écrit par <strong>{{ optional($article->editeur)->name ?? 'Auteur inconnu' }}</strong>
-            • {{ $article->created_at->format('d/m/Y') }}
+            • Publié le {{ $article->created_at->format('d/m/Y à H:i') }}
+            @if($article->updated_at->gt($article->created_at))
+                • Modifié le {{ $article->updated_at->format('d/m/Y à H:i') }}
+            @endif
         </p>
 
         <div>
