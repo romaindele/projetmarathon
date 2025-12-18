@@ -11,10 +11,10 @@
     @endphp
 
     @if($articles->count())
-        <ul>
+        <div>
             @foreach($articles as $article)
                 <x-article-card :article="$article" />
             @endforeach
-        </ul>
+        </div>
     @endif
 </x-layout.app>

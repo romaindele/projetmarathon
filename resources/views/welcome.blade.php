@@ -13,17 +13,17 @@
     @if($articles->isEmpty())
         <p>Aucun article disponible</p>
     @else
-        <ul class="article-list">
+        <div class="article-list">
             @foreach($articles as $article)
                 <x-article-card :article="$article" />
             @endforeach
-        </ul>
+        </div>
 
         <div class="plusarticle">
         <a href="{{ route('articles.index') }}" class="j">Voir plus d'articles →</a>
         </div>
     @endif
 </div>
-</div>
+
 
 </x-layout.app>
