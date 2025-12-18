@@ -28,8 +28,12 @@ a {
     right: 0;
 }
 
-h1{
+h1, h3{
     color: #7ee4e8;
+}
+
+h3{
+    margin-bottom: 2rem;
 }
 
 main {
@@ -119,6 +123,7 @@ nav {
     display: flex;
     gap: 30px;
     justify-content: center;
+    margin-bottom: 2rem;
 }
 
 .article-wrapper {
@@ -213,6 +218,19 @@ nav {
     align-items: center;
     margin-bottom: 2rem;
     position: relative;
+}
+
+.article-solo{
+    background-color: #ff66c4;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px cadetblue;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    width: 60%;
+    padding: 2rem;
+    margin-bottom: 2rem;
 }
 
 /*************** audio *************/
