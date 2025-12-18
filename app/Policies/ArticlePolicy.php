@@ -25,7 +25,7 @@ class ArticlePolicy
             return true;
         }
 
-        return $user && $user->id === $article->user_id;
+        return false;
     }
 
     /**
