@@ -10,7 +10,7 @@ return new class extends Migration {
      */
     public function up(): void {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('avatar')->default('/storage/images/no-profile-picture.png')->after('email');
+            $table->string('avatar')->default('storage/images/user-rond.png')->after('email');
         });
     }
 

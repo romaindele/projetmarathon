@@ -21,6 +21,14 @@ a {
     color: cadetblue;
 }
 
+.pers-rose{
+    color: #ff66c4;
+}
+
+.j-txt{
+    color: #FFD600;
+}
+
 .j{
     background-color: #efc922;
     padding: 0.5rem;
@@ -61,6 +69,7 @@ header {
 header img{
     width: 90px;
     pointer-events: none;
+    margin-left: 3rem;
 }
 
 header .txt{
@@ -68,11 +77,6 @@ header .txt{
     height: fit-content;
     rotate: -10deg;
     margin-top: -2.5rem;
-}
-
-header .user{
-    width: 50px;
-    height: fit-content;    
 }
 
 /*************** Nav *************/
@@ -87,7 +91,20 @@ nav {
     background-color: #ff66c4;
     box-shadow: 0 10px 10px cadetblue;
     padding: 1rem;
-    margin-bottom: 2rem;
+    padding-right: 5rem;
+    padding-left: 5rem;
+}
+
+.video-bg {  
+  width: 100%;
+
+}
+
+.video-bg video {
+  width: 100%;
+  height:250px;
+  object-fit: cover;
+  box-shadow: 0 20px 10px cadetblue;
 }
 
 
@@ -98,6 +115,10 @@ nav {
     flex-direction: column;
 }
 
+.recommendations h1 {
+   margin-left:20px;
+}
+
 .plusarticle{
     position: relative;
     padding: 1rem;
@@ -106,14 +127,14 @@ nav {
 
 .articles-section {
     display: flex;
-    flex-direction: column; /* ⬅️ clé du problème */
+    flex-direction: column; 
     width: 100%;
     justify-content: center;    
 }
 
 /* Titre */
 .articles-section h1 {
-    margin-bottom: 2rem;
+    margin-bottom:-30px;
     margin-left: 2rem;
 }
 
@@ -172,6 +193,7 @@ nav {
 
 .article-card img{
     border-radius: 50%;
+    
 }
 
 .article-card:hover{
@@ -241,6 +263,22 @@ nav {
     flex-direction: row;
     gap: 1rem;
 }
+
+/*************** creer un article *************/
+
+.create form{
+    width:600px;
+}
+
+.create textarea{
+    width:100%;
+}
+
+.create button {
+    background-color:#7ee4e8;
+    border-radius:10px;
+    padding:10px;
+}
 /*************** avis *************/
 
 .avis-block{
@@ -274,6 +312,12 @@ nav {
 
 .com{
     color: cadetblue;
+}
+
+.img-art{
+    width: 70%;
+    align-self: center;
+    border-radius: 10px;
 }
 /*************** audio *************/
 
@@ -337,24 +381,28 @@ form {
     margin: 3rem;
 }
 
+.filters-form {
+    width:600px;
+}
+
 input {
-    width: 100%;               /* prend toute la largeur disponible */
-    border: none;              /* supprime les bordures classiques */
-    border-bottom: 1px solid cadetblue; /* ligne en bas */
-    padding: 8px 0;            /* espace vertical à l'intérieur */
+    width: 100%;              
+    border: none;           
+    border-bottom: 1px solid cadetblue; 
+    padding: 8px 0;            
     font-size: 16px;
-    outline: none;             /* supprime le contour au focus par défaut */
+    outline: none;            
     transition: border-color 0.3s;
     background-color: #ff66c4;
 }
 
 ::placeholder {
-    color: #1f1636; /* couleur du texte du placeholder */
-    opacity: 1; /* pour s'assurer que la couleur est appliquée */
+    color: #1f1636; 
+    opacity: 1; 
 }
 
 input:focus {
-    border-bottom: 2px solid #1f1636; /* couleur accentuée au focus */
+    border-bottom: 2px solid #1f1636; 
 }
 
 .remember{
@@ -379,6 +427,77 @@ input:focus {
     transition: background-color 0.3s;
 }
 
+/***************Auteurs *************/
+
+.auteurs {
+    display:flex;
+    flex-direction:column;
+    text-align:center;
+}
+
+#recherche-auteur form{
+    max-width: 600px;
+    width: 100%;
+    margin: -5px auto 1.5rem;
+    box-sizing: border-box;
+}
+
+#liste-auteurs ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    list-style: none;
+}
+
+#liste-auteurs li {
+    flex: 0 0 calc(33% - 1rem);
+    box-sizing: border-box;
+    background-color: #f873c5;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 5px 10px cadetblue;
+}
+
+
+.banner-art{
+    width: 100%;
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+}
+
+
+/*************** Personne *************/
+
+.person{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: cadetblue;
+    margin-bottom: 3rem;
+    margin-top: 2rem;
+}
+
+.pers{
+    color: #FFD600;
+}
+
+.suivi{
+    display: flex;
+    flex-direction: row;
+}
+
+.follow{
+    background-color: #f873c5;
+}
+
+/*************** Profil *************/
+
+.avatar{
+    width: 20%;
+    margin: 1rem;
+}
+
+
 /*************** Footer *************/
 footer {
     width: 100%;
@@ -390,7 +509,7 @@ footer {
     align-items:center;
     font-family:"Montserrat";
     text-align:left;
-}
+}                                                                                                                                                                        
 
 footer ul {
     list-style-type:none;
@@ -398,7 +517,7 @@ footer ul {
 
 footer img {
     width:200px;
-    margin-top:10%;
+    margin-top:5%;
 }
 
 
