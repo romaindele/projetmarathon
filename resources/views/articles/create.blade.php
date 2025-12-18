@@ -95,6 +95,13 @@
                 @endforeach
             </select>
         </p>
+        {{-- Activation (En ligne) --}}
+        <p>
+            <input type="checkbox" id="en_ligne" name="en_ligne" value="1" {{ old('en_ligne') ? 'checked' : '' }}>
+            <label for="en_ligne"><strong>Activer l'article</strong> (le rendre visible par tous)</label>
+            <br>
+            <small style="color: #666;">Si décoché, vous seul pourrez voir cet article.</small>
+        </p>
 
         {{-- Bouton de soumission --}}
         <button type="submit">Créer l’article</button>

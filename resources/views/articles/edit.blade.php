@@ -59,6 +59,14 @@
             @endforeach
         </select>
 
+        {{-- ACTIVATION --}}
+        <div >
+            <label>
+                <input type="checkbox" name="en_ligne" value="1" @checked(old('en_ligne', $article->en_ligne))>
+                <strong>Activer l'article (Visible par tous)</strong>
+            </label>
+        </div>
+
         <button type="submit">Enregistrer les modifications</button>
         <a href="{{ route('articles.show', $article) }}">
             Annuler

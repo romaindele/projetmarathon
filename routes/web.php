@@ -30,15 +30,22 @@ Route::match(['post', 'put'], '/profile/edit', [UserController::class, 'updatePr
 Route::get('/users/{user}', [UserController::class, 'show'])->name('users.show');
 Route::post('/users/{user}/follow', [FollowController::class, 'store'])->middleware('auth')->name('users.follow');
 Route::post('/users/{user}/suivre', [SuiviController::class, 'store'])->middleware('auth');
+Route::get('/users', [UserController::class, 'index'])->name('users.index');
 
-// Articles
-Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
-Route::get('/articles/create', [ArticleController::class, 'create'])->middleware('auth')->name('articles.create');
-Route::post('/articles', [ArticleController::class, 'store'])->middleware('auth')->name('articles.store');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create');
+    Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
+
+    Route::get('/articles/{article}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
+    Route::put('/articles/{article}', [ArticleController::class, 'update'])->name('articles.update');
+    Route::delete('/articles/{article}', [ArticleController::class, 'destroy'])->name('articles.destroy');
+
+    Route::post('/articles/{article}/like', [ArticleController::class, 'like'])->name('articles.like');
+    Route::post('/articles/{article}/comment', [ArticleController::class, 'comment'])->name('articles.comment');
+});
+
+// Routes publiques
 Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('articles.show');
 Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
-Route::get('/articles/{article}/edit', [ArticleController::class, 'edit'])->name('articles.edit');
-Route::put('/articles/{article}', [ArticleController::class, 'update'])->name('articles.update');
-Route::delete('/articles/{article}', [ArticleController::class, 'destroy'])->name('articles.destroy')->middleware('auth');
-Route::post('/articles/{article}/like', [LikeController::class, 'toggle'])->middleware('auth')->name('articles.like');
-Route::post('/articles/{article}/comment', [App\Http\Controllers\ArticleController::class, 'comment'])->middleware('auth')->name('articles.comment');
+
