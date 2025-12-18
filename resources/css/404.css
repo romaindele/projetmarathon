@@ -1,0 +1,32 @@
+/*************** 404 Player *************/
+
+/* CONTENEUR VIDÉO */
+.video-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+/* VIDÉO */
+.video-bg video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* CONTENU 404 AU-DESSUS */
+
+
+.content-404 a {
+  margin-top: 20px;
+  padding: 12px 28px;
+  background: #ff66c4;
+  color: #000;
+  text-decoration: none;
+  border-radius: 999px;
+  font-weight: 600;
+  position: absolute;
+  bottom: 15%;
+  left: 40%;
+}
