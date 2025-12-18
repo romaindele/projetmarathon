@@ -1,5 +1,6 @@
 <x-layout.app :title="'Créer un article'">
 
+<section class="create">
     @if($errors->any())
         <div style="color:red">
             <ul>
@@ -20,9 +21,7 @@
 
 
     {{-- Lien vers la liste des articles --}}
-    <p>
-        <a href="{{ route('articles.index') }}">⬅ Retour à la liste des articles</a>
-    </p>
+    
 
     <form action="{{ route('articles.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
@@ -106,5 +105,9 @@
         {{-- Bouton de soumission --}}
         <button type="submit">Créer l’article</button>
     </form>
+    <div class="plusarticle">
+        <a href="{{ route('articles.index') }}" class="j">⬅ Retour à la liste des articles</a>
+    </div>
 
+    </section>
 </x-layout.app>

@@ -256,6 +256,22 @@ nav {
     flex-direction: row;
     gap: 1rem;
 }
+
+/*************** creer un article *************/
+
+.create form{
+    width:600px;
+}
+
+.create textarea{
+    width:100%;
+}
+
+.create button {
+    background-color:#7ee4e8;
+    border-radius:10px;
+    padding:10px;
+}
 /*************** avis *************/
 
 .avis-block{
