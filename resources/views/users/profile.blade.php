@@ -4,9 +4,7 @@
     <!-- Avatar + nom -->
     
     <div class="avatar-wrapper">
-    <video autoplay muted loop playsinline>
-        <source src="{{ asset('storage/images/auteurs-rond.mp4') }}" type="video/mp4">
-    </video>
+
     <img src="{{ $user->avatar ?: Vite::asset('resources/images/no-profile-picture.png') }}"
     alt="Avatar" style="width:100px; border-radius:50%;">
 
