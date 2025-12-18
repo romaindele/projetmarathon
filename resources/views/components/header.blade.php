@@ -1,5 +1,5 @@
 <header>
-        <img src="{{ Vite::asset('resources/images/LogoSoundwave.png') }}" alt="Logo">
+        <img src="{{ Vite::asset('storage/images/LogoSoundwave.png') }}" alt="Logo">
         <img class="txt" src="{{ Vite::asset('resources/images/SoundWave@4x.png') }}" alt="Code Marathon 2025">
 
         <div class="gap">
