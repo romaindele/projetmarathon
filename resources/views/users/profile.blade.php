@@ -41,7 +41,7 @@
         <ul class="pers">
             @foreach($articles_likes as $article)
                 <li class="j-txt">
-                    <a href="{{ route('articles.show', $article->id) }}">
+                    <a class="j-txt"href="{{ route('articles.show', $article->id) }}">
                         {{ $article->titre }}
                     </a>
                 </li>
@@ -69,7 +69,7 @@
         <ul class="pers">
             @foreach($utilisateursRecommandes as $u)
                 <li class="j-txt">
-                    <a href="{{ route('users.show', $u->id) }}">
+                    <a class="j-txt" href="{{ route('users.show', $u->id) }}">
                         {{ $u->name }}
                     </a>
                 </li>
