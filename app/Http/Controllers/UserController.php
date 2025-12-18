@@ -17,9 +17,8 @@ class UserController extends Controller
      */
     public function profile()
     {
-        $user = Auth::user() ?? User::first(); // fallback si pas connecté
+        $user = Auth::user();
 
-        // Précharger relations nécessaires
         $user->load([
             'brouillons',
             'likes.rythme',
@@ -27,24 +26,37 @@ class UserController extends Controller
             'suiveurs',
         ]);
 
-        // Articles aimés (nature = 'like')
-        $articles_likes = $user->likes->filter(fn($a) => $a->pivot->nature === 'like');
+        // Articles aimés
+        $articles_likes = $user->likes
+            ->filter(fn ($a) => $a->pivot->nature === 'like');
 
         // Rythme préféré
         $rythmePref = $articles_likes
-            ->filter(fn($a) => $a->rythme)
-            ->groupBy(fn($a) => $a->rythme->texte)
-            ->map(fn($g) => $g->count())
+            ->filter(fn ($a) => $a->rythme)
+            ->groupBy(fn ($a) => $a->rythme->texte)
+            ->map(fn ($g) => $g->count())
             ->sortDesc()
             ->keys()
             ->first();
 
-        // Compter abonnés / abonnements
+        // Comptes
         $suiveurs_count = $user->suiveurs()->count();
         $suivis_count = $user->suivis()->count();
 
-        // Vérifier si l’utilisateur connecté suit ce profil (ici toujours vrai car c’est le profil connecté)
-        $est_suivi = false; // inutile sur son propre profil
+        // Profils recommandés (même rythme préféré)
+        $utilisateursRecommandes = collect();
+
+        if ($rythmePref) {
+            $utilisateursRecommandes = User::where('id', '!=', $user->id)
+                ->whereHas('likes', function ($q) use ($rythmePref) {
+                    $q->wherePivot('nature', 'like')
+                        ->whereHas('rythme', function ($r) use ($rythmePref) {
+                            $r->where('texte', $rythmePref);
+                        });
+                })
+                ->take(5)
+                ->get();
+        }
 
         return view('users.profile', compact(
             'user',
@@ -52,23 +64,20 @@ class UserController extends Controller
             'rythmePref',
             'suiveurs_count',
             'suivis_count',
-            'est_suivi'
+            'utilisateursRecommandes'
         ));
     }
 
-
-
     /**
-     * Afficher la page d'édition du profil
+     * Page édition profil
      */
     public function editProfile()
     {
-        $user = Auth::user();
-        return view('users.edit', compact('user'));
+        return view('users.edit', ['user' => Auth::user()]);
     }
 
     /**
-     * Mettre à jour le profil
+     * Mise à jour profil
      */
     public function updateProfile(Request $request)
     {
@@ -78,45 +87,44 @@ class UserController extends Controller
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email,' . $user->id,
             'password' => 'nullable|string|min:6|confirmed',
-            'avatar' => 'nullable|image|mimes:jpg,jpeg,png,gif|max:2048',
+            'avatar' => 'nullable|image|max:2048',
         ]);
 
-        $user->name = $validated['name'];
-        $user->email = $validated['email'];
+        $user->update([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+        ]);
 
         if (!empty($validated['password'])) {
             $user->password = Hash::make($validated['password']);
         }
 
         if ($request->hasFile('avatar')) {
-            if ($user->avatar && !str_contains($user->avatar, 'no-profile-picture.png')) {
-                @unlink(public_path($user->avatar));
-            }
-            $avatarPath = $request->file('avatar')->store('avatars', 'public');
-            $user->avatar = '/storage/' . $avatarPath;
+            $path = $request->file('avatar')->store('avatars', 'public');
+            $user->avatar = '/storage/' . $path;
         }
 
         $user->save();
 
-        return redirect()->route('profile')->with('success', 'Profil mis à jour avec succès !');
+        return redirect()->route('profile');
     }
 
     /**
-     * Afficher le profil d’un autre utilisateur
+     * Profil public d’un utilisateur
      */
     public function show(User $user)
     {
         $authUser = Auth::user();
 
         $articlesLikes = $user->likes()
-            ->wherePivot('nature', 1)
+            ->wherePivot('nature', 'like')
             ->with('rythme')
             ->get();
 
         $rythmePref = $articlesLikes
-            ->filter(fn($a) => $a->rythme)
-            ->groupBy(fn($a) => $a->rythme->texte)
-            ->map(fn($group) => $group->count())
+            ->filter(fn ($a) => $a->rythme)
+            ->groupBy(fn ($a) => $a->rythme->texte)
+            ->map(fn ($g) => $g->count())
             ->sortDesc()
             ->keys()
             ->first();
@@ -132,58 +140,4 @@ class UserController extends Controller
                 : false,
         ]);
     }
-
-    public function index(Request $request)
-    {
-        $users = User::whereHas('mesArticles', function ($query) use ($request) {
-            $query->where('en_ligne', true);
-
-            // Filtre conclusion
-            if ($request->filled('conclusion_id')) {
-                $query->where('conclusion_id', $request->conclusion_id);
-            }
-
-            // Filtre accessibilité
-            if ($request->filled('accessibilite_id')) {
-                $query->where('accessibilite_id', $request->accessibilite_id);
-            }
-
-            // Filtre rythme
-            if ($request->filled('rythme_id')) {
-                $query->where('rythme_id', $request->rythme_id);
-            }
-        })
-            // Filtre par nom
-            ->when($request->filled('search'), function ($query) use ($request) {
-                $query->where('name', 'like', '%' . $request->search);
-            })
-            ->withCount(['mesArticles as mes_articles_count' => function ($query) use ($request) {
-                $query->where('en_ligne', true);
-
-                if ($request->filled('conclusion_id')) {
-                    $query->where('conclusion_id', $request->conclusion_id);
-                }
-                if ($request->filled('accessibilite_id')) {
-                    $query->where('accessibilite_id', $request->accessibilite_id);
-                }
-                if ($request->filled('rythme_id')) {
-                    $query->where('rythme_id', $request->rythme_id);
-                }
-            }])
-            ->get();
-
-        // Pour les selects
-        $conclusions = Conclusion::all();
-        $accessibilites = Accessibilite::all();
-        $rythmes = Rythme::all();
-
-        return view('users.index', compact(
-            'users',
-            'conclusions',
-            'accessibilites',
-            'rythmes'
-        ));
-    }
-
-
 }
