@@ -1,5 +1,5 @@
 <x-layout.app>
-    <img src="{{ $user->avatar }}"
+    <img src="{{ asset($user->avatar) }}"
          alt="Avatar" style="width:100px; border-radius:50%;">
 
     <h1>Profil de {{ $user->name }}</h1>
