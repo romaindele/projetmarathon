@@ -59,6 +59,18 @@
         <h3>Résumé</h3>
         <p>{{ $article->resume }}</p>
 
+            <p>
+                Auteur : <strong>{{ $article->editeur->name ?? 'Anonyme' }}</strong> <br>
+                Date : {{ $article->created_at->format('d/m/Y') }} <br>
+                👁 {{ $article->nb_vues }} vues
+                {{-- Badge pour tes brouillons si tu es connecté --}}
+                @auth
+                    @if($article->user_id === Auth::id() && !$article->en_ligne)
+                        <span>[Brouillon]</span>
+                    @endif
+                @endauth
+            </p>
+
         {{-- Caractéristiques --}}
         <h3>Caractéristiques</h3>
         <div class="caracteristiques">
