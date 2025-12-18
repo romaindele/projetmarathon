@@ -117,7 +117,7 @@ class UserController extends Controller
         $authUser = Auth::user();
 
         $articlesLikes = $user->likes()
-            ->wherePivot('nature', 'like')
+            ->wherePivot('nature', 'likes')
             ->with('rythme')
             ->get();
 
