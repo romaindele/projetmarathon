@@ -30,6 +30,8 @@ Route::match(['post', 'put'], '/profile/edit', [UserController::class, 'updatePr
 Route::get('/users/{user}', [UserController::class, 'show'])->name('users.show');
 Route::post('/users/{user}/follow', [FollowController::class, 'store'])->middleware('auth')->name('users.follow');
 Route::post('/users/{user}/suivre', [SuiviController::class, 'store'])->middleware('auth');
+Route::get('/users', [UserController::class, 'index'])->name('users.index');
+
 
 // Articles
 Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
