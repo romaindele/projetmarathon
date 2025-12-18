@@ -21,6 +21,14 @@ a {
     color: cadetblue;
 }
 
+.pers-rose{
+    color: #ff66c4;
+}
+
+.j-txt{
+    color: #FFD600;
+}
+
 .j{
     background-color: #efc922;
     padding: 0.5rem;
@@ -61,6 +69,7 @@ header {
 header img{
     width: 90px;
     pointer-events: none;
+    margin-left: 3rem;
 }
 
 header .txt{
@@ -68,11 +77,6 @@ header .txt{
     height: fit-content;
     rotate: -10deg;
     margin-top: -2.5rem;
-}
-
-header .user{
-    width: 50px;
-    height: fit-content;    
 }
 
 /*************** Nav *************/
@@ -87,6 +91,8 @@ nav {
     background-color: #ff66c4;
     box-shadow: 0 10px 10px cadetblue;
     padding: 1rem;
+    padding-right: 5rem;
+    padding-left: 5rem;
 }
 
 .video-bg {  
@@ -187,6 +193,7 @@ nav {
 
 .article-card img{
     border-radius: 50%;
+    
 }
 
 .article-card:hover{
@@ -256,6 +263,22 @@ nav {
     flex-direction: row;
     gap: 1rem;
 }
+
+/*************** creer un article *************/
+
+.create form{
+    width:600px;
+}
+
+.create textarea{
+    width:100%;
+}
+
+.create button {
+    background-color:#7ee4e8;
+    border-radius:10px;
+    padding:10px;
+}
 /*************** avis *************/
 
 .avis-block{
@@ -289,6 +312,12 @@ nav {
 
 .com{
     color: cadetblue;
+}
+
+.img-art{
+    width: 70%;
+    align-self: center;
+    border-radius: 10px;
 }
 /*************** audio *************/
 
@@ -428,6 +457,46 @@ input:focus {
     border-radius: 10px;
     box-shadow: 0 5px 10px cadetblue;
 }
+
+
+.banner-art{
+    width: 100%;
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+}
+
+
+/*************** Personne *************/
+
+.person{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: cadetblue;
+    margin-bottom: 3rem;
+    margin-top: 2rem;
+}
+
+.pers{
+    color: #FFD600;
+}
+
+.suivi{
+    display: flex;
+    flex-direction: row;
+}
+
+.follow{
+    background-color: #f873c5;
+}
+
+/*************** Profil *************/
+
+.avatar{
+    width: 20%;
+    margin: 1rem;
+}
+
 
 /*************** Footer *************/
 footer {
