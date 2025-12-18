@@ -36,11 +36,16 @@
     <h2>Abonnements</h2>
     <ul>
         @forelse($user->suivis as $suivi)
-            <li>{{ $suivi->name }}</li>
+            <li>
+                <a href="{{ route('users.show', $suivi) }}">
+                    {{ $suivi->name }}
+                </a>
+            </li>
         @empty
             <li>Vous ne suivez personne.</li>
         @endforelse
     </ul>
+
 
     <!-- Abonnés -->
     <h2>Abonnés</h2>
