@@ -1,7 +1,9 @@
 <header>
+    <div>
         <img src="{{ Vite::asset('resources/images/LogoSoundwave.png') }}" alt="Logo">
-        <img class="txt" src="{{ Vite::asset('resources/images/SoundWave@4x.png') }}" alt="Code Marathon 2025">
-
+    </div>
+    <div><img class="txt" src="{{ Vite::asset('resources/images/SoundWave@4x.png') }}" alt="Code Marathon 2025">
+    </div>
         <div class="gap">
         @auth
 

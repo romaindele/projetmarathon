@@ -8,5 +8,7 @@
     @endauth
     <a href="{{route ('users.index')}}">Auteurs</a>
 
+
+
     
 </nav>
