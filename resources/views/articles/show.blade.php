@@ -1,12 +1,34 @@
 <x-layout.app :title="$article->titre">
     <article class="container">
 
+    <div class="banner" >
         {{-- Image principale --}}
-        <img
-                src="{{ file_exists(public_path('storage/' . $article->image)) ? asset('storage/' . $article->image) : (file_exists(public_path($article->image)) ? asset($article->image) : asset('images/default.jpg')) }}"
-                alt="Image de l'article"
-                style="max-width:100%; height:auto;"
-        >
+        @if($article->image)
+            <img src="{{ file_exists(public_path('storage/' . $article->image))
+        ? asset('storage/' . $article->image)
+        : asset($article->image) }}"
+                    alt="Image de {{ $article->titre }}">
+
+        @endif
+
+        <div class="visualizer">
+            <span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span>
+            <span style="--i:6"></span><span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span>
+            <span style="--i:11"></span><span style="--i:12"></span><span style="--i:13"></span><span style="--i:14"></span><span style="--i:15"></span>
+            <span style="--i:16"></span><span style="--i:17"></span><span style="--i:18"></span><span style="--i:19"></span><span style="--i:20"></span>
+            <span style="--i:21"></span><span style="--i:22"></span><span style="--i:23"></span><span style="--i:24"></span><span style="--i:25"></span>
+            <span style="--i:26"></span><span style="--i:27"></span><span style="--i:28"></span><span style="--i:29"></span><span style="--i:30"></span>
+            <span style="--i:31"></span><span style="--i:32"></span>
+            <span style="--i:33"></span><span style="--i:34"></span><span style="--i:35"></span><span style="--i:36"></span><span style="--i:37"></span>
+            <span style="--i:38"></span><span style="--i:39"></span><span style="--i:40"></span><span style="--i:41"></span><span style="--i:42"></span>
+            <span style="--i:43"></span><span style="--i:44"></span><span style="--i:45"></span><span style="--i:46"></span><span style="--i:47"></span>
+            <span style="--i:48"></span><span style="--i:49"></span><span style="--i:50"></span><span style="--i:51"></span><span style="--i:52"></span>   
+            <span style="--i:53"></span><span style="--i:54"></span><span style="--i:55"></span><span style="--i:56"></span><span style="--i:57"></span>
+            <span style="--i:58"></span><span style="--i:59"></span><span style="--i:60"></span><span style="--i:61"></span><span style="--i:62"></span>
+            <span style="--i:63"></span><span style="--i:64"></span><span style="--i:65"></span><span style="--i:66"></span><span style="--i:67"></span>
+            <span style="--i:68"></span><span style="--i:69"></span><span style="--i:70"></span><span style="--i:71"></span><span style="--i:72"></span>
+       </div>
+    </div>
 
         {{-- Audio --}}
         @if($article->media)
@@ -14,16 +36,24 @@
                 <source src="{{ file_exists(public_path('storage/' . $article->media)) ? asset('storage/' . $article->media) : asset($article->media) }}" type="audio/mpeg">
                 Votre navigateur ne supporte pas l’audio.
             </audio>
+
         @endif
 
+    </banner>
+
+        <div class="article-solo">
         <h1>{{ $article->titre }}</h1>
         <p>
             Écrit par <strong>{{ optional($article->editeur)->name ?? 'Auteur inconnu' }}</strong>
-            • {{ $article->created_at->format('d/m/Y') }}
+            • Publié le {{ $article->created_at->format('d/m/Y à H:i') }}
+            @if($article->updated_at->gt($article->created_at))
+                • Modifié le {{ $article->updated_at->format('d/m/Y à H:i') }}
+            @endif
         </p>
 
-        {{-- Texte --}}
-        <p>{!! nl2br(e($article->texte)) !!}</p>
+        <div>
+            {!! $article->texte !!}
+        </div>
 
         {{-- Résumé --}}
         <h3>Résumé</h3>
@@ -31,34 +61,46 @@
 
         {{-- Caractéristiques --}}
         <h3>Caractéristiques</h3>
-        <ul>
+        <div class="caracteristiques">
+            <ul>
             @if($article->rythme)
-                <li>
+                <p>
                     @if($article->rythme->image)
-                        <img src="{{ asset('storage/' . $article->rythme->image) }}" alt="Rythme" style="width:50px">
+                        <img src="{{ asset('storage/' . $article->rythme->image) }}"
+                             alt="Rythme"
+                             style="width:40px">
                     @endif
-                    <strong>Rythme :</strong> {{ $article->rythme->texte }}
-                </li>
+                    <strong>Rythme :</strong>
+                    <a href="{{ route('articles.byRythme', $article->rythme->id) }}">
+                        {{ $article->rythme->texte }} {{-- Changé de libelle à texte selon ton SQL --}}
+                    </a>
+                </p>
             @endif
             @if($article->accessibilite)
-                <li>
+                <p>
                     @if($article->accessibilite->image)
-                        <img src="{{ asset('storage/' . $article->accessibilite->image) }}" alt="Accessibilité" style="width:50px">
+                        <img src="{{ asset('storage/' . $article->accessibilite->image) }}"
+                             alt="Accessibilité"
+                             style="width:40px">
                     @endif
-                    <strong>Accessibilité :</strong> {{ $article->accessibilite->texte }}
-                </li>
+                    <strong>Accessibilité :</strong>
+                    <a href="{{ route('articles.byAccessibilite', $article->accessibilite->id) }}">
+                        {{ $article->accessibilite->libelle ?? $article->accessibilite->texte }} {{-- Teste libelle ou texte --}}
+                    </a>
+                </p>
             @endif
-            @if($article->media)
-                <li>
-                    <strong>Média :</strong> <a href="{{ $article->media }}" target="_blank">Voir le média</a>
-                </li>
-            @endif
+
         </ul>
 
+        </div>
         {{-- Conclusion --}}
         @if($article->conclusion)
             <h3>Conclusion</h3>
-            <p>{{ $article->conclusion->texte }}</p>
+            <p>
+                <a href="{{ route('articles.byConclusion', $article->conclusion->id) }}">
+                    {{ $article->conclusion->texte }}
+                </a>
+            </p>
         @endif
 
         {{-- Vues --}}
@@ -71,24 +113,24 @@
 
         {{-- Like / Dislike utilisateur --}}
         @auth
-            @php
-                $userVote = $article->likes->firstWhere('id', auth()->id());
-            @endphp
-
             <form method="POST" action="{{ route('articles.like', $article->id) }}" style="display:inline">
                 @csrf
-                <button type="submit" name="nature" value="{{ optional($userVote)?->pivot?->nature === 1 ? 'remove' : 'like' }}">
+                <button type="submit" name="nature"
+                        value="{{ optional($userVote)?->pivot?->nature === 1 ? 'remove' : 'like' }}">
                     {{ optional($userVote)?->pivot?->nature === 1 ? 'Je n’aime plus' : 'J’aime' }}
                 </button>
             </form>
 
             <form method="POST" action="{{ route('articles.like', $article->id) }}" style="display:inline">
                 @csrf
-                <button type="submit" name="nature" value="{{ optional($userVote)?->pivot?->nature === 0 ? 'remove' : 'dislike' }}">
+                <button type="submit" name="nature"
+                        value="{{ optional($userVote)?->pivot?->nature === 0 ? 'remove' : 'dislike' }}">
                     {{ optional($userVote)?->pivot?->nature === 0 ? 'Je retire mon dislike' : 'Je n’aime pas' }}
                 </button>
             </form>
         @endauth
+
+        </div>
 
         {{-- Formulaire de commentaire --}}
         <h3>Ajouter un commentaire</h3>
@@ -113,14 +155,49 @@
             <p>Aucun avis pour le moment.</p>
         @endforelse
 
+        <button type="button" data-bs-toggle="modal" data-bs-target="#deleteModal">
+            Supprimer l'article
+        </button>
+
+        <form action="{{ route('articles.edit', $article->id) }}" method="GET" style="display:inline">
+            <button type="submit">
+                Modifier l'article
+            </button>
+        </form>
 
         {{-- Articles similaires --}}
-        <h3>📚 Articles similaires</h3>
+        <h3>Articles similaires</h3>
+        <ul class="article-list">
         @forelse($articlesSimilaires as $similaire)
-            <x-article-card :article="$similaire" />
+            <x-article-card :article="$similaire"/>
         @empty
             <p>Aucun article similaire.</p>
         @endforelse
+</ul>
 
     </article>
+
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title">Confirmer la suppression</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-dark">
+                    Êtes-vous sûr de vouloir supprimer l'article "<strong>{{ $article->titre }}</strong>" ? Cette action est irréversible.
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <form action="{{ route('articles.destroy', $article) }}" method="POST">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-danger">Supprimer</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
 </x-layout.app>
